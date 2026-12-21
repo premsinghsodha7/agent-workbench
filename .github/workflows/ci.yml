@@ -36,3 +36,19 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Exercise the offline CLI
         run: python studio.py --dry-run --team software "Plan an offline notes search"
+
+  verifier:
+    name: Verifier
+    if: always()
+    needs: offline-checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all validation jobs to pass
+        env:
+          VALIDATION_RESULT: ${{ needs.offline-checks.result }}
+        run: |
+          if [ "$VALIDATION_RESULT" != "success" ]; then
+            echo "Validation did not pass: $VALIDATION_RESULT"
+            exit 1
+          fi
+          echo "All validation jobs passed."

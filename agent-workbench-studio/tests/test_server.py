@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import threading
+import tempfile
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
@@ -36,10 +37,10 @@ class ServerTests(unittest.TestCase):
             with contextlib.closing(error):
                 return error.code, error.headers, error.read()
 
-    def post(self, payload, **overrides):
+    def post(self, payload, path="/run", **overrides):
         headers = {'Origin': self.base, 'X-Session': studio.TOKEN, 'Content-Type': 'application/json'}
         headers.update(overrides)
-        return self.request('/run', json.dumps(payload).encode(), **headers)
+        return self.request(path, json.dumps(payload).encode(), **headers)
 
     def test_session_host_origin_and_headers(self):
         code, headers, page = self.request('/?session=' + studio.TOKEN)
@@ -61,6 +62,45 @@ class ServerTests(unittest.TestCase):
             self.assertEqual(self.post({'model': 'm', 'role': 'r', 'task': 'x' * 30001})[0], 400)
             self.assertEqual(self.post([])[0], 400)
             provider.assert_not_called()
+
+    def test_workspace_persistence_validation_and_session(self):
+        workspace = {'version': 1, 'org': 'Demo', 'model': 'm', 'task': 't', 'items': [{'name': 'Planner', 'instructions': 'Plan', 'skills': 'Review'}]}
+        with tempfile.TemporaryDirectory() as root, patch.object(studio, 'WORKSPACE_DIR', Path(root) / 'studio'):
+            self.assertEqual(self.post(workspace, path='/workspace/save', **{'X-Session': 'bad'})[0], 403)
+            self.assertEqual(self.post(workspace, path='/workspace/save')[0], 200)
+            saved_path = Path(root) / 'studio' / 'workspace.json'
+            if os.name == 'posix':
+                self.assertEqual(saved_path.stat().st_mode & 0o777, 0o600)
+                self.assertEqual(saved_path.parent.stat().st_mode & 0o777, 0o700)
+            self.assertEqual(json.loads(self.post({}, path='/workspace/load')[2])['workspace'], workspace)
+            self.assertEqual(self.post({**workspace, 'api_key': 'must not persist'}, path='/workspace/save')[0], 400)
+            self.assertEqual(json.loads(saved_path.read_text()), workspace)
+            second = studio.ThreadingHTTPServer(('127.0.0.1', 0), studio.Handler)
+            second_thread = threading.Thread(target=second.serve_forever, daemon=True); second_thread.start()
+            try:
+                old_base = self.base
+                self.base = f'http://127.0.0.1:{second.server_port}'
+                self.assertEqual(json.loads(self.post({}, path='/workspace/load')[2])['workspace'], workspace)
+            finally:
+                self.base = old_base; second.shutdown(); second.server_close(); second_thread.join()
+            self.assertEqual(self.post({}, path='/workspace/clear')[0], 200)
+            self.assertFalse(saved_path.exists())
+            self.assertEqual(self.post({}, path='/workspace/load')[0], 404)
+
+    def test_transient_credential_connection_and_disconnect(self):
+        with patch.dict(os.environ, {}, clear=True), patch.object(studio, 'SESSION_KEY', None):
+            self.assertEqual(self.post({'key': 'synthetic-key'}, path='/credential/connect', **{'X-Session': 'bad'})[0], 403)
+            self.assertEqual(self.post({'key': 'bad\nkey'}, path='/credential/connect')[0], 400)
+            code, _, body = self.post({'key': 'synthetic-key'}, path='/credential/connect')
+            self.assertEqual(code, 200); self.assertNotIn(b'synthetic-key', body)
+            def fake_provider(request, timeout):
+                self.assertEqual(request.get_header('Authorization'), 'Bearer synthetic-key')
+                return io.BytesIO(b'{"choices":[{"message":{"content":"ok"}}]}')
+            with patch.object(studio.urllib.request, 'urlopen', side_effect=fake_provider):
+                self.assertEqual(self.post({'model': 'm', 'role': 'r', 'task': 't'})[0], 200)
+            code, _, body = self.post({}, path='/credential/disconnect')
+            self.assertEqual(code, 200); self.assertNotIn(b'synthetic-key', body)
+            self.assertEqual(self.post({'model': 'm', 'role': 'r', 'task': 't'})[0], 503)
 
     def test_provider_key_only_in_authorization_and_never_in_response(self):
         key = 'test-private-key'

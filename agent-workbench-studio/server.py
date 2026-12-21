@@ -2,6 +2,9 @@
 import json
 import os
 import secrets
+import stat
+import tempfile
+import threading
 import urllib.error
 import urllib.request
 import webbrowser
@@ -12,6 +15,49 @@ ROOT = Path(__file__).resolve().parent
 TOKEN = secrets.token_urlsafe(32)
 MAX_BODY = 100_000
 MAX_FIELD = 30_000
+WORKSPACE_DIR = Path.home() / '.agent-workbench-studio'
+WORKSPACE_LOCK = threading.Lock()
+CREDENTIAL_LOCK = threading.Lock()
+SESSION_KEY = None
+
+
+def validate_workspace(data):
+    if not isinstance(data, dict) or set(data) != {'version', 'org', 'model', 'task', 'items'} or data['version'] != 1:
+        raise ValueError('Invalid workspace')
+    if not all(isinstance(data[k], str) and len(data[k]) <= limit for k, limit in (('org', 120), ('model', 200), ('task', 30000))):
+        raise ValueError('Invalid workspace')
+    if not isinstance(data['items'], list) or len(data['items']) > 20:
+        raise ValueError('Invalid workspace')
+    for item in data['items']:
+        if not isinstance(item, dict) or set(item) != {'name', 'instructions', 'skills'} or not all(
+            isinstance(item[k], str) and len(item[k]) <= limit for k, limit in (('name', 200), ('instructions', 14000), ('skills', 14000))
+        ):
+            raise ValueError('Invalid workspace')
+    return data
+
+
+def workspace_directory(create=False):
+    if create:
+        WORKSPACE_DIR.mkdir(mode=0o700, parents=True, exist_ok=True)
+    info = WORKSPACE_DIR.lstat()
+    if not stat.S_ISDIR(info.st_mode) or (os.name == 'posix' and (info.st_uid != os.getuid() or info.st_mode & 0o077)):
+        raise OSError('Workspace directory must be private and owned by this user')
+    return WORKSPACE_DIR
+
+
+def write_workspace(data):
+    directory = workspace_directory(create=True)
+    fd, name = tempfile.mkstemp(prefix='.workspace-', dir=directory)
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as out:
+            json.dump(data, out, ensure_ascii=False)
+            out.flush()
+            os.fsync(out.fileno())
+        os.replace(name, directory / 'workspace.json')
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -49,7 +95,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         origin = f'http://127.0.0.1:{self.server.server_port}'
-        if (self.path != '/run' or not self.authorized_host() or
+        if (self.path not in ('/run', '/workspace/save', '/workspace/load', '/workspace/clear', '/credential/connect', '/credential/disconnect') or not self.authorized_host() or
                 self.headers.get('X-Session') != TOKEN or self.headers.get('Origin') != origin):
             self.reply(403, {'error': 'Session or origin rejected. Restart the studio.'})
             return
@@ -60,6 +106,12 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(n))
             if not isinstance(data, dict):
                 raise ValueError('Invalid request')
+            if self.path.startswith('/credential/'):
+                self.credential_action(data)
+                return
+            if self.path != '/run':
+                self.workspace_action(data)
+                return
             model, role, task, prior = (data.get(k, '') for k in ('model', 'role', 'task', 'prior'))
             if (not all(isinstance(x, str) and len(x) <= MAX_FIELD for x in (model, role, task, prior))
                     or not all(x.strip() for x in (model, role, task))):
@@ -67,7 +119,8 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, UnicodeError, json.JSONDecodeError):
             self.reply(400, {'error': 'Invalid request. Check the workflow fields and size.'})
             return
-        key = os.environ.get('OPENAI_API_KEY', '')
+        with CREDENTIAL_LOCK:
+            key = SESSION_KEY or os.environ.get('OPENAI_API_KEY', '')
         if not key:
             self.reply(503, {'error': 'No API key configured. Set OPENAI_API_KEY before starting the studio.'})
             return
@@ -87,6 +140,46 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(502, {'error': 'Provider request failed or returned an unsupported response. Check model access and connection.'})
             return
         self.reply(200, {'output': result})
+
+    def credential_action(self, data):
+        global SESSION_KEY
+        if self.path == '/credential/connect':
+            key = data.get('key')
+            if set(data) != {'key'} or not isinstance(key, str) or not 1 <= len(key) <= 512 or not key.isascii() or any(c.isspace() or ord(c) < 33 or ord(c) == 127 for c in key):
+                self.reply(400, {'error': 'Invalid key format.'})
+                return
+            with CREDENTIAL_LOCK:
+                SESSION_KEY = key
+            self.reply(200, {'ok': True})
+        else:
+            with CREDENTIAL_LOCK:
+                SESSION_KEY = None
+            self.reply(200, {'ok': True, 'environment_key_available': bool(os.environ.get('OPENAI_API_KEY'))})
+
+    def workspace_action(self, data):
+        try:
+            with WORKSPACE_LOCK:
+                if self.path == '/workspace/save':
+                    validate_workspace(data)
+                    write_workspace(data)
+                    self.reply(200, {'ok': True})
+                elif self.path == '/workspace/load':
+                    path = workspace_directory() / 'workspace.json'
+                    with path.open('r', encoding='utf-8') as source:
+                        if os.fstat(source.fileno()).st_size > MAX_BODY:
+                            raise ValueError('Workspace too large')
+                        saved = validate_workspace(json.load(source))
+                    self.reply(200, {'workspace': saved})
+                else:
+                    (workspace_directory() / 'workspace.json').unlink(missing_ok=True)
+                    self.reply(200, {'ok': True})
+        except FileNotFoundError:
+            if self.path == '/workspace/load':
+                self.reply(404, {'error': 'No saved workspace found.'})
+            else:
+                self.reply(200, {'ok': True})
+        except (OSError, ValueError, UnicodeError):
+            self.reply(400, {'error': 'Workspace could not be saved or loaded. Check file permissions and content.'})
 
     def reply(self, code, data):
         body = json.dumps(data).encode()

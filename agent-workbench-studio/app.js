@@ -39,28 +39,55 @@ function render() {
   });
 }
 $('add').onclick = () => { if (items.length >= 20) { if (!running) setState('LIMIT', 'A workflow can have at most 20 roles.'); return; } items.push({name: '', instructions: '', skills: ''}); render(); };
-$('save').onclick = () => {
+function workspaceData() {
+  return {version: 1, org: $('org').value, model: $('model').value, task: $('task').value, items: items.map(item => ({...item}))};
+}
+function applyWorkspace(data) {
+  $('org').value = data.org; $('model').value = data.model; $('task').value = data.task;
+  items = data.items.map(x => ({name: x.name, instructions: x.instructions, skills: x.skills})); render();
+}
+async function workspaceRequest(action, data = {}) {
+  const response = await fetch('/workspace/' + action, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Session': token}, body: JSON.stringify(data)});
+  const result = await response.json();
+  if (!response.ok) throw Error(result.error || 'Workspace request failed.');
+  return result;
+}
+$('connect').onclick = async () => {
+  const key = $('api-key').value;
+  if (!key) { $('credential-status').textContent = 'Enter a key first.'; return; }
   try {
-    localStorage.setItem('aws-workspace', JSON.stringify({org: $('org').value, model: $('model').value, task: $('task').value, items}));
-    if (!running) setState('SAVED', 'Workspace saved in this browser for this server address.');
-  } catch { if (!running) setState('ERROR', 'Browser storage is unavailable; workspace was not saved.'); }
+    const response = await fetch('/credential/connect', {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Session': token}, body: JSON.stringify({key})});
+    if (!response.ok) throw Error('Key could not be connected.');
+    $('credential-status').textContent = 'Session key connected. Model access has not been verified.';
+  } catch (error) { $('credential-status').textContent = error.message; }
+  finally { $('api-key').value = ''; }
 };
-$('clear').onclick = () => {
-  try { localStorage.removeItem('aws-workspace'); if (!running) setState('IDLE', 'Saved workspace cleared. Current fields are unchanged.'); }
-  catch { if (!running) setState('ERROR', 'Could not clear browser storage.'); }
+$('disconnect').onclick = async () => {
+  $('api-key').value = '';
+  try {
+    const response = await fetch('/credential/disconnect', {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Session': token}, body: '{}'});
+    if (!response.ok) throw Error('Could not disconnect.');
+    const data = await response.json();
+    $('credential-status').textContent = data.environment_key_available ? 'Session key cleared. An environment key is still available until the server stops.' : 'Session key cleared. In-flight requests may continue.';
+  } catch (error) { $('credential-status').textContent = error.message; }
 };
-try {
-  const saved = JSON.parse(localStorage.getItem('aws-workspace'));
-  if (saved && typeof saved === 'object') {
-    $('org').value = typeof saved.org === 'string' ? saved.org : '';
-    $('model').value = typeof saved.model === 'string' ? saved.model : '';
-    $('task').value = typeof saved.task === 'string' ? saved.task : '';
-    items = Array.isArray(saved.items) ? saved.items.filter(x => x && typeof x === 'object').map(x => ({name: typeof x.name === 'string' ? x.name : '', instructions: typeof x.instructions === 'string' ? x.instructions : '', skills: typeof x.skills === 'string' ? x.skills : ''})) : [];
-  }
-} catch { /* Storage is optional. */ }
+$('save').onclick = async () => {
+  try { await workspaceRequest('save', workspaceData()); if (!running) setState('SAVED', 'Workspace saved on this computer.'); }
+  catch (error) { if (!running) setState('ERROR', error.message); }
+};
+$('load').onclick = async () => {
+  if (!confirm('Replace the current office, task and roles with the saved workspace?')) return;
+  try { const result = await workspaceRequest('load'); applyWorkspace(result.workspace); if (!running) setState('LOADED', 'Saved workspace loaded.'); }
+  catch (error) { if (!running) setState('ERROR', error.message); }
+};
+$('clear').onclick = async () => {
+  if (!confirm('Delete the saved workspace from this computer? Current fields and exports are unchanged.')) return;
+  try { await workspaceRequest('clear'); if (!running) setState('IDLE', 'Saved workspace deleted. Current fields are unchanged.'); }
+  catch (error) { if (!running) setState('ERROR', error.message); }
+};
 render();
 $('export').onclick = () => {
-  const data = JSON.stringify({version: 1, org: $('org').value, model: $('model').value, task: $('task').value, items}, null, 2);
+  const data = JSON.stringify(workspaceData(), null, 2);
   const url = URL.createObjectURL(new Blob([data], {type: 'application/json'}));
   const link = document.createElement('a'); link.href = url; link.download = 'workbench-workspace.json'; link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -76,8 +103,7 @@ $('import-file').onchange = async event => {
         !['org', 'model', 'task'].every(k => typeof data[k] === 'string' && data[k].length <= 30000) ||
         !data.items.every(x => x && ['name', 'instructions', 'skills'].every(k => typeof x[k] === 'string' && x[k].length <= 14000))) throw Error('Invalid workspace file.');
     if (!confirm('Replace the current office, task and roles with this file?')) return;
-    $('org').value = data.org; $('model').value = data.model; $('task').value = data.task;
-    items = data.items.map(x => ({name: x.name, instructions: x.instructions, skills: x.skills})); render();
+    applyWorkspace(data);
     if (!running) setState('IMPORTED', 'Workspace imported. Save or export it to keep the changes.');
   } catch { if (!running) setState('ERROR', 'Could not import this workspace file.'); }
 };

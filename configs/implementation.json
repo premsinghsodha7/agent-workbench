@@ -1,0 +1,6 @@
+{
+  "agents": [
+    {"role": "software-engineer", "skill": "implementation"},
+    {"role": "quality-engineer", "skill": "verification"}
+  ]
+}

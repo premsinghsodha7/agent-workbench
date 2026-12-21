@@ -41,3 +41,22 @@ class ProjectToolsTest(unittest.TestCase):
             studio.load_team(config, 'software')
         exc = ValueError('secret must not be logged')
         self.assertNotIn('secret', studio.diagnostic(exc))
+
+    def test_edit_is_explicit_and_matches_exactly_once(self):
+        files = ProjectFiles(self.root, ['allowed.txt', 'private.txt'], ['allowed.txt'])
+        self.assertIn('denied', files.replace('private.txt', 'private', 'changed'))
+        self.assertIn('match exactly once', files.replace('allowed.txt', 'missing', 'changed'))
+        self.assertIn('no-op', files.replace('allowed.txt', 'safe', 'safe'))
+        self.assertEqual((self.root / 'allowed.txt').read_text(), 'safe content')
+        self.assertIn('applied', files.replace('allowed.txt', 'safe', 'improved'))
+        self.assertEqual((self.root / 'allowed.txt').read_text(), 'improved content')
+        with self.assertRaises(ValueError):
+            ProjectFiles(self.root, ['allowed.txt'], ['private.txt'])
+
+    def test_command_disabled_by_default_and_enabled_runs_tests(self):
+        self.assertIn('denied', ProjectFiles(self.root, ['allowed.txt']).run_unittest())
+        (self.root / 'tests').mkdir()
+        (self.root / 'tests' / 'test_example.py').write_text('import unittest\nclass Example(unittest.TestCase):\n def test_ok(self): self.assertTrue(True)\n')
+        result = ProjectFiles(self.root, ['allowed.txt'], allow_unittest=True).run_unittest()
+        self.assertIn('exit_code=0', result)
+        self.assertIn('OK', result)

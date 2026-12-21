@@ -12,3 +12,13 @@ These established repositories are starting points for capabilities beyond this 
 | [Microsoft AutoGen](https://github.com/microsoft/autogen) | Research and multi-agent patterns | Review project status and migration guidance before starting a new integration. |
 
 This workbench's role and workflow files are original, lightweight guidance. Three Anthropic skills are vendored; the optional SDK runtime is configured separately. See [third-party provenance](../THIRD_PARTY.md) and the [runtime guide](runtime.md). A role profile does not create an agent, and a team recipe does not start parallel processes. Choose an actual runtime separately if you need automated orchestration.
+
+## Architecture references
+
+- [OpenAI Agents SDK cookbook: sandboxed workflows](https://github.com/openai/openai-cookbook/tree/main/examples/agents_sdk) illustrates separating the trusted coordinator from tool execution and treating workspaces as lower-trust inputs.
+- [Microsoft Agent Framework orchestration samples](https://github.com/microsoft/agent-framework/tree/main/python/samples/03-workflows/orchestrations) illustrate concurrent, sequential and handoff patterns. This studio uses a single writer followed by parallel readers when editing is enabled.
+- [OpenHands](https://github.com/All-Hands-AI/OpenHands) provides a broader agent development environment and execution infrastructure. Its sandbox and deployment capabilities are not included here.
+- [Anthropic skills](https://github.com/anthropics/skills) supplies the vendored skills documented in [third-party provenance](../THIRD_PARTY.md). Individual skill licenses differ; review them separately.
+
+References inform the design; no code from these architecture examples is copied into this runtime. Automated agents remain bounded by their configured permissions and require review for consequential actions.
+- [OpenAI plugins](https://github.com/openai/plugins) contains independently licensed plugins and skills. The Apache-licensed Android emulator QA skill is vendored with its own license; see [third-party provenance](../THIRD_PARTY.md). Some other plugin paths lack a clear license and have not been copied.

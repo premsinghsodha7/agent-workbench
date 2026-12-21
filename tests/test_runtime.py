@@ -61,3 +61,18 @@ class RuntimeTest(unittest.TestCase):
         self.assertIn('[software-architect] Starting', output.getvalue())
         self.assertIn('[software-architect] Completed', output.getvalue())
         self.assertIn('[coordinator] Completed', output.getvalue())
+
+    def test_writer_runs_before_other_specialists(self):
+        order = []
+        async def fake_run(agent, content, **kwargs):
+            order.append(agent.name)
+            return SimpleNamespace(final_output='done')
+        class FakeProject:
+            paths = {'sample.py': None}
+            edit_paths = {'sample.py'}
+            allow_unittest = False
+            def sdk_tools(self, can_write=False): return []
+        members = [('quality-engineer', 'verification'), ('software-engineer', 'implementation')]
+        with patch.object(agents.Runner, 'run', side_effect=fake_run):
+            asyncio.run(studio.run_team('example', 'software', 'gpt-4.1-mini', members, FakeProject()))
+        self.assertEqual(order, ['software-engineer', 'quality-engineer', 'coordinator'])

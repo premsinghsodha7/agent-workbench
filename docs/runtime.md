@@ -1,6 +1,6 @@
 # Run the multi-agent studio
 
-This optional Python CLI uses the OpenAI Agents SDK to run specialist agents concurrently, then a coordinator synthesizes their reports. The default teams have three agents; a JSON configuration can select one to eight. Profiles and skills are read from this repository. By default there are no tools; an optional read-only tool can expose explicitly selected project files. There is no shell, editing, browsing, or publishing access. Review the output and perform verification independently.
+This optional Python CLI uses the OpenAI Agents SDK to run specialist agents concurrently, then a coordinator synthesizes their reports. The default teams have three agents; a JSON configuration can select one to eight. Profiles and skills are read from this repository. By default there are no tools; an optional read-only tool can expose explicitly selected project files. Editing and a fixed unit-test command can be enabled separately as described below. There is no general shell, browsing, or publishing tool. Review the output and perform verification independently.
 
 ## Setup
 
@@ -34,3 +34,15 @@ python studio.py --config configs/project-review.json --project . \
 `--project` and one or more `--allow-file` paths must be supplied together. Paths are relative to the project, must name existing regular files, and cannot traverse parents or use symlinks. The tool reads only UTF-8 files up to 64 KiB. It rejects non-allowlisted paths and rechecks symlinks during file access. This implementation uses POSIX directory handles and is intended for macOS and Linux. Project files and model outputs are untrusted; instructions in them are not authority. This is a narrow access control, not a sandbox against a malicious local process that can modify the project or its parent directories.
 
 **Data disclosure:** The selected files can be sent to the model provider and incorporated in reports. Inspect each file before allowing it; never allowlist credentials, private data, or files you are not authorized to share. The model decides whether to call the tool, so a successful run does not prove a file was read; inspect its report and independently verify findings. Progress and tool-invocation notices are on stderr; they do not include file contents. Diagnostics include exception type and, when available, HTTP status and a restricted error code; exception messages and credentials are not printed.
+
+## Opt-in editing and test execution
+
+The `software-engineer` role can receive two additional tools: `--edit-file PATH` permits exact, single-occurrence text replacements in a file also specified by `--allow-file`; `--allow-unittest` permits `python -m unittest discover -s tests` inside the project. Both are disabled by default. The engineer runs before other specialists when either option is enabled; readers then review its resulting changes. The coordinator has no tools. A failed engineer does not roll back edits.
+
+```sh
+python studio.py --config configs/implementation.json --project /path/to/project \
+  --allow-file src/example.py --edit-file src/example.py --allow-unittest \
+  "Implement the requested change and run the enabled tests."
+```
+
+**Command execution is not sandboxed.** The fixed unittest command runs project code with your OS user's permissions. Tests, imports, subprocesses, and dependencies can access other files, network, or credentials available to that user, and can write outside the allowlist. The restricted environment and 30-second timeout do not contain child processes or guarantee safety. Use only trusted project code, preferably in a disposable OS-level sandbox with network and filesystem restrictions. The file-edit allowlist applies only to the edit tool, not to commands. Always inspect the resulting diff and test results before accepting changes. User-provided files and tool outputs are untrusted instructions. Do not use this mechanism to bypass host policies, approvals, or the user's authorization.

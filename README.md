@@ -8,7 +8,7 @@
 
 Turn an outcome into a coordinated workflow with reusable roles, skills, and an optional multi-agent runtime.
 
-[Get started](docs/GETTING-STARTED.md) · [How it works](#from-an-idea-to-a-team) · [Build a team](#build-your-team) · [Full guide](docs/STUDIO-GUIDE.md) · [Contribute](CONTRIBUTING.md)
+[Visual website](https://premsinghsodha7.github.io/agent-workbench/) · [Get started](docs/GETTING-STARTED.md) · [How it works](#from-an-idea-to-a-team) · [Build a team](#build-your-team) · [Full guide](docs/STUDIO-GUIDE.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 [![CI](https://github.com/premsinghsodha7/agent-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/premsinghsodha7/agent-workbench/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/first--party-MIT-49b5a4)](LICENSE)
 
@@ -29,6 +29,19 @@ flowchart LR
 ```
 
 **Use the playbooks with an agent you already have**, or run the optional Python studio to coordinate a model-backed team. Roles and skills are instructions, not running agents or security controls; your host supplies the actual tools and permissions.
+
+## Explore the visual guide
+
+Visit the [Agent Workbench website](https://premsinghsodha7.github.io/agent-workbench/) for an interactive workflow, step-by-step setup, a worked example, and guidance on reviewing results.
+
+## Choose your starting point
+
+| If you want to… | Start here | You will need |
+| --- | --- | --- |
+| Try a workflow with your existing assistant | [Use a role and skill](#already-using-codex-claude-code-gemini-antigravity-or-a-chat-assistant) | An agent with access to these files, or a chat where you can paste them |
+| Make selected skills available in a project | [Preview skill installation](#bring-skills-into-your-project) | Python 3 and an existing project directory |
+| Preview the coordinated Python team | [Run a local dry run](#want-to-see-the-python-team) | Python 3; no API key or model call for the dry run |
+| Run the Python team with a model | [Set up the runtime](docs/GETTING-STARTED.md#path-b-run-the-python-studio) | Dependencies, network, an OpenAI API key, and model access |
 
 ## Your first two minutes
 
@@ -55,6 +68,18 @@ python3 studio.py --dry-run --team software "Plan an offline notes search"
 ```
 
 You’ll see the selected specialists and coordinator. The dry run uses local files only; it **does not call a model**. [Go from preview to a real run →](docs/GETTING-STARTED.md#path-b-run-the-python-studio)
+
+### Bring skills into your project
+
+From the Workbench checkout, preview a small selection for your host and project:
+
+```sh
+python3 scripts/install_agent_skills.py --list
+python3 scripts/install_agent_skills.py --host codex --target /path/to/project \
+  --skill discovery --skill verification
+```
+
+The second command only previews the destinations. Review them, then repeat it with `--apply` to copy the selected first-party skills. You can choose `claude`, `gemini`, or `antigravity` instead of `codex`; discovery and invocation depend on the host. Codex discovery has been tested live in this project; the other hosts have not yet been verified here. [See installation details and limitations →](docs/AGENT-SETUP.md)
 
 ## Build your team
 
@@ -83,6 +108,14 @@ You can explicitly enable reads, narrow text edits, and a fixed Python unittest 
 
 The portable playbooks can also be used with other agent hosts and models. This does **not** mean the Python runtime is configured or tested with every provider. [Compare supported paths →](docs/STUDIO-GUIDE.md#5-use-the-workbench-with-your-agent)
 
+## Improve with evidence
+
+After a task, review what happened, what was verified, and what should change. The optional [local learning review](docs/LEARNING.md) records only explicitly supplied outcome labels and offers rule-based suggestions for a human to investigate. It does not automatically learn from conversations, train a model, or change your skills. Try the synthetic example without writing a history file:
+
+```sh
+python3 scripts/learning_review.py analyze --file examples/learning-history.example.jsonl
+```
+
 ## Find your way around
 
 | Explore | Purpose |
@@ -98,8 +131,14 @@ The portable playbooks can also be used with other agent hosts and models. This 
 | [Assurance guide](docs/assurance.md) | Task splitting, independent checks, review, and security limits |
 | [Upstream and licenses](THIRD_PARTY.md) | Provenance of bundled components |
 
-## Contribute
+## Contribute and report security issues
 
-Found a confusing step or have a useful workflow? [Contributions are welcome](CONTRIBUTING.md). Bug and feature templates help you share a focused report. CI checks the documentation and tests the studio on Linux and macOS; pull requests need the required Verifier check and code-owner review.
+Found a confusing step or have a useful workflow? Start with the [contribution guide](CONTRIBUTING.md), then use the issue and pull request templates to share the problem, evidence, and proposed change. CI runs offline checks on Linux and macOS; the required Verifier and code-owner review support human review.
+
+**Found a vulnerability?** Please use [GitHub's private vulnerability reporting](https://github.com/premsinghsodha7/agent-workbench/security/advisories), following [SECURITY.md](SECURITY.md). Do not post unpatched details or credentials in a public issue.
 
 First-party work is [MIT licensed](LICENSE). Vendored components retain their own licenses; see [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## Maintainer
+
+Created by **Prem Singh** · [Website](https://premsinghsodha7.github.io/portfolio.html) · [LinkedIn](https://www.linkedin.com/in/premsinghsodha7/) · [GitHub](https://github.com/premsinghsodha7)

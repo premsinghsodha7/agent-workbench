@@ -65,3 +65,20 @@ class CodexInstallerTest(unittest.TestCase):
         self.assertEqual(installed, installer.available_skills())
         self.assertNotIn('systematic-debugging', installed)
         self.assertEqual((self.project / 'AGENTS.md').read_text(), 'existing project rules')
+
+    def test_host_specific_locations_and_legacy_default(self):
+        for host, folder in [('codex', '.agents'), ('antigravity', '.agents'), ('claude', '.claude'), ('gemini', '.gemini')]:
+            with self.subTest(host=host), tempfile.TemporaryDirectory() as directory:
+                target = Path(directory)
+                installer.install(target, ['verification'], apply=True, host=host)
+                self.assertTrue((target / folder / 'skills' / 'verification' / 'SKILL.md').is_file())
+        with self.assertRaises(ValueError):
+            installer.install(self.project, ['verification'], host='unknown')
+
+    def test_host_directory_symlink_is_rejected(self):
+        outside = self.project / 'outside-host'
+        outside.mkdir()
+        (self.project / '.claude').symlink_to(outside, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            installer.install(self.project, ['verification'], apply=True, host='claude')
+        self.assertEqual(list(outside.iterdir()), [])

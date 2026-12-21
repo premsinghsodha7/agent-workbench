@@ -76,6 +76,7 @@ def parser():
     p.add_argument("--edit-file", action="append", default=[], help="Explicit allowlisted file the software engineer may edit")
     p.add_argument("--allow-unittest", action="store_true", help="Allow the software engineer to run Python unittest discovery (executes project code)")
     p.add_argument("--require-unittest-pass", action="store_true", help="Independently rerun enabled unittest discovery as a completion gate")
+    p.add_argument("--learning-history", help="Opt in to recording minimal outcome labels in this local file")
     p.add_argument("--model", default="gpt-4.1-mini", help="Model available to your API account")
     p.add_argument("--dry-run", action="store_true", help="Show team and inputs without SDK or network")
     return p
@@ -175,6 +176,7 @@ def main():
         print("Editable files:", ", ".join(sorted(project.edit_paths)) if project and project.edit_paths else "none")
         print("Unittest command:", "enabled" if project and project.allow_unittest else "disabled")
         print("Independent unittest gate:", "enabled" if args.require_unittest_pass else "disabled")
+        print("Learning history:", "enabled" if args.learning_history else "disabled")
         print("No requests sent. Task:", args.task)
         return 0
     if not os.environ.get("OPENAI_API_KEY"):
@@ -188,15 +190,30 @@ def main():
     except Exception as exc:
         print(f"Studio run failed: {diagnostic(exc)}. Check configuration and connectivity.", file=sys.stderr)
         return 1
+    verification_status = "not-run"
+    gate_failed = False
     if args.require_unittest_pass and not error:
         print("[verifier] Running independent unittest gate", file=sys.stderr, flush=True)
         test_output = project.run_unittest()
         print(test_output, file=sys.stderr, flush=True)
         if not evaluate_unittest(test_output):
+            verification_status = "failed"
+            gate_failed = True
             error = "Independent unittest gate failed or ran no tests."
+        else:
+            verification_status = "passed"
     print("\n\n".join(reports))
     if final is not None:
         print("\n## Coordinator synthesis\n" + final)
+    if args.learning_history:
+        from scripts.learning_review import record
+        try:
+            record(args.learning_history, 'failed' if error else 'complete', verification_status,
+                   'test-failure' if gate_failed else ('other' if error else 'none'))
+            print('[learning] Outcome labels recorded locally.', file=sys.stderr)
+        except (OSError, ValueError) as exc:
+            print(f'[learning] Could not record outcome: {type(exc).__name__}.', file=sys.stderr)
+            error = error or 'Learning history recording failed.'
     if error:
         print(error, file=sys.stderr)
         return 1

@@ -24,6 +24,17 @@ class StudioTest(unittest.TestCase):
             self.assertIn(role, out.getvalue())
         self.assertIn('No requests sent', out.getvalue())
 
+    def test_new_team_examples_preview_without_network(self):
+        for config, roles in (
+            ('configs/assurance-team.json', ('requirements-analyst', 'risk-analyst', 'evaluation-engineer', 'quality-engineer')),
+            ('configs/stakeholder-team.json', ('stakeholder-analyst', 'researcher', 'writer-editor', 'knowledge-steward')),
+        ):
+            with self.subTest(config=config), patch('sys.argv', ['studio.py', '--dry-run', '--config', config, 'example']), patch.dict('os.environ', {}, clear=True), contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(studio.main(), 0)
+                for role in roles:
+                    self.assertIn(role, out.getvalue())
+                self.assertIn('No requests sent', out.getvalue())
+
     def test_missing_key_fails_before_network(self):
         with patch('sys.argv', ['studio.py', 'example']), patch.dict('os.environ', {}, clear=True), contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(studio.main(), 2)

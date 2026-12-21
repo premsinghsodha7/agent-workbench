@@ -1,0 +1,8 @@
+{
+  "agents": [
+    {"role": "requirements-analyst", "skill": "requirements-analysis"},
+    {"role": "risk-analyst", "skill": "risk-assessment"},
+    {"role": "evaluation-engineer", "skill": "agent-evaluation"},
+    {"role": "quality-engineer", "skill": "verification"}
+  ]
+}

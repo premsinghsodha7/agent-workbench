@@ -32,6 +32,13 @@ For Codex project-scoped installation, see the [Codex workspace guide](../docs/C
 - [plugin-evaluation](plugin-evaluation/SKILL.md): Assess a plugin's provenance, permissions, and host compatibility.
 - [ci-diagnosis](ci-diagnosis/SKILL.md): Investigate CI queues, failures, and required checks.
 
+- [requirements-analysis](requirements-analysis/SKILL.md): Define testable requirements and assumptions.
+- [risk-assessment](risk-assessment/SKILL.md): Assess and communicate risks with evidence.
+- [agent-evaluation](agent-evaluation/SKILL.md): Design reproducible agent evaluations.
+- [observability-planning](observability-planning/SKILL.md): Plan actionable, privacy-aware signals.
+- [stakeholder-alignment](stakeholder-alignment/SKILL.md): Map stakeholders and decision needs.
+- [knowledge-handoff](knowledge-handoff/SKILL.md): Capture durable decisions and evidence.
+
 ## Community skills
 
 See [community skill sources](../docs/skill-ecosystem.md) for bundled examples from Matt Pocock's skills, Superpowers, and Agentic Awesome Skills, plus an offline searchable index of their full upstream catalogs. Three selected skill texts can be used by the Python studio via an explicit team configuration; none are auto-installed.

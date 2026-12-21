@@ -1,0 +1,8 @@
+{
+  "agents": [
+    {"role": "project-manager", "skill": "project-coordination"},
+    {"role": "software-architect", "skill": "system-design"},
+    {"role": "software-engineer", "skill": "implementation"},
+    {"role": "quality-engineer", "skill": "verification"}
+  ]
+}

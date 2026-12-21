@@ -124,6 +124,7 @@ python3 scripts/learning_review.py analyze --file examples/learning-history.exam
 | [Visual field guide](docs/STUDIO-GUIDE.md) | Architecture, team design, platform guidance, and examples |
 | [Roles](roles/README.md) · [Skills](skills/README.md) | Reusable responsibilities and workflows |
 | [Templates](templates/) · [Examples](examples/) | Task briefs, plans, handoffs, and recipes |
+| [Requirement-to-result team](examples/requirement-to-result.md) | A configurable example from task brief to reviewed output |
 | [Runtime guide](docs/runtime.md) | Setup, configuration, tools, and limitations |
 | [Agent setup](docs/AGENT-SETUP.md) | Install selected skills for supported agent hosts |
 | [Learning from work](docs/LEARNING.md) | Opt-in local retrospectives and suggestions |

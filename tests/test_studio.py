@@ -17,6 +17,13 @@ class StudioTest(unittest.TestCase):
         self.assertIn('researcher', out.getvalue())
         self.assertIn('No requests sent', out.getvalue())
 
+    def test_office_team_preview_contains_configured_roles(self):
+        with patch('sys.argv', ['studio.py', '--dry-run', '--config', 'configs/office-team.json', 'example']), patch.dict('os.environ', {}, clear=True), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(studio.main(), 0)
+        for role in ('project-manager', 'software-architect', 'software-engineer', 'quality-engineer', 'coordinator'):
+            self.assertIn(role, out.getvalue())
+        self.assertIn('No requests sent', out.getvalue())
+
     def test_missing_key_fails_before_network(self):
         with patch('sys.argv', ['studio.py', 'example']), patch.dict('os.environ', {}, clear=True), contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(studio.main(), 2)

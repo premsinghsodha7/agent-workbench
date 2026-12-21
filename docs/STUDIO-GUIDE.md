@@ -158,7 +158,7 @@ Create a JSON file like the included [project review team](../configs/project-re
 }
 ```
 
-Run `python studio.py --config path/to/team.json "Your task"`. Choose existing role names from `roles/` and skill names from `skills/`; roles must be unique and the list must contain one to eight entries. The coordinator is provided by the runtime and is not configured by this JSON. Adding a role file does not create a new tool or grant access to data.
+Run `python studio.py --config path/to/team.json "Your task"`. Choose existing role names from `roles/` and skill names from `skills/` or the registered [community skills](skill-ecosystem.md#use-selected-skills-with-the-python-studio); roles must be unique and the list must contain one to eight entries. The coordinator is provided by the runtime and is not configured by this JSON. Adding a role file does not create a new tool or grant access to data.
 
 ### What actually happens
 

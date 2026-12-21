@@ -2,6 +2,8 @@
 
 Use parallel agents only when supported and authorized. Otherwise one agent can adopt these roles sequentially. Start with a coordinator and add only roles with independent work. Each assignment needs a goal, scope, owned files or deliverables, inputs, constraints, dependencies, and evidence expected. Avoid concurrent writes to the same files. Do not give workers broader access than their task needs.
 
+Try the [requirement-to-result example](../examples/requirement-to-result.md) with a configurable four-specialist Python team.
+
 ## Operating loop
 
 1. Coordinator establishes acceptance criteria, permissions, available tools, and a shared task brief.

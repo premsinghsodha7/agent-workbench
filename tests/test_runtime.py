@@ -77,6 +77,23 @@ class RuntimeTest(unittest.TestCase):
             asyncio.run(studio.run_team('example', 'software', 'gpt-4.1-mini', members, FakeProject()))
         self.assertEqual(order, ['software-engineer', 'quality-engineer', 'coordinator'])
 
+    def test_read_only_reviewers_are_informed_that_tests_are_unavailable(self):
+        seen = {}
+        async def fake_run(agent, content, **kwargs):
+            seen[agent.name] = agent.instructions
+            return SimpleNamespace(final_output='done')
+        class FakeProject:
+            paths = {'sample.py': None}
+            edit_paths = {'sample.py'}
+            allow_unittest = True
+            def sdk_tools(self, can_write=False): return []
+        members = [('software-engineer', 'implementation'), ('quality-engineer', 'verification')]
+        with patch.object(agents.Runner, 'run', side_effect=fake_run):
+            asyncio.run(studio.run_team('example', 'software', 'gpt-4.1-mini', members, FakeProject()))
+        self.assertIn('no edit, test, or command execution tool', seen['quality-engineer'])
+        self.assertIn('run the enabled test tool', seen['software-engineer'])
+        self.assertIn('never assert that tests ran or passed as fact', seen['coordinator'])
+
     def test_registered_community_skills_reach_specialists(self):
         seen = {}
         async def fake_run(agent, content, **kwargs):

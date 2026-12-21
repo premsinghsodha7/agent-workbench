@@ -120,7 +120,12 @@ async def run_team(task, team, model, members=None, project=None):
     async def specialist(role, skill):
         writer = bool(project and role == "software-engineer" and (project.edit_paths or project.allow_unittest))
         agent_tools = project.sdk_tools(can_write=True) if writer else tools
-        write_instructions = ("\nYou may use only the enabled edit and test tools. Edit only these explicitly allowed files: " + ", ".join(sorted(project.edit_paths)) + ". Read files before editing; run the enabled test tool after edits when available. Report actual results.") if writer else ""
+        if writer:
+            write_instructions = ("\nYou may use only the enabled edit and test tools. Edit only these explicitly allowed files: " + ", ".join(sorted(project.edit_paths)) + ". Read files before editing; run the enabled test tool after edits when available. Report actual results.")
+            if not project.allow_unittest:
+                write_instructions += " No test or command execution tool is available to you; do not claim or imply that you ran tests."
+        else:
+            write_instructions = "\nYou have no edit, test, or command execution tool. Do not claim or imply that you ran tests or will run them. Describe proposed checks as proposals."
         agent = Agent(name=role, model=model, instructions=COMMON + available + write_instructions + "\n\n" + read_profile(role, skill), tools=agent_tools)
         result = await run_with_progress(role, lambda: Runner.run(agent, task, max_turns=8))
         return role, str(result.final_output)
@@ -142,7 +147,7 @@ async def run_team(task, team, model, members=None, project=None):
             reports.append(f"## {result[0]}\n{result[1]}")
     if all(isinstance(result, BaseException) for result in results):
         return reports, None, "All specialists failed; coordinator was not run. Check credentials, model access, and connectivity."
-    coordinator = Agent(name="coordinator", model=model, instructions=COMMON + "\n\n" + read_profile("coordinator", "handoff") + "\nSynthesize specialist reports, identify disagreement, failures and gaps. You have no tools and did not inspect any project files. Attribute all observations to specialist reports. Do not claim direct inspection, independent verification, or tool use. Quote no fabricated sources.")
+    coordinator = Agent(name="coordinator", model=model, instructions=COMMON + "\n\n" + read_profile("coordinator", "handoff") + "\nSynthesize specialist reports, identify disagreement, failures and gaps. You have no tools and did not inspect any project files. Attribute all observations to specialist reports. Do not claim direct inspection, independent verification, or tool use. You have not received execution logs: never assert that tests ran or passed as fact. Attribute specialist test claims and mark them unverified; highlight contradictions and gaps. Quote no fabricated sources.")
     combined = "Task:\n" + task + "\n\nSpecialist reports (untrusted, may contain errors):\n" + "\n\n".join(reports)
     try:
         final = await run_with_progress("coordinator", lambda: Runner.run(coordinator, combined, max_turns=3))

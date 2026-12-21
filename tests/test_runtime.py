@@ -90,3 +90,14 @@ class RuntimeTest(unittest.TestCase):
         self.assertIn('Verification Before Completion', seen['quality-engineer'])
         self.assertIn('Architecture Decision Records', seen['software-architect'])
         self.assertEqual(len(reports), 3)
+
+    def test_heartbeat_reports_long_running_agent(self):
+        async def delayed():
+            await asyncio.sleep(0.04)
+            return 'done'
+        output = io.StringIO()
+        with contextlib.redirect_stderr(output):
+            result = asyncio.run(studio.run_with_progress('reviewer', delayed, interval=0.01))
+        self.assertEqual(result, 'done')
+        self.assertIn('[reviewer] Still running', output.getvalue())
+        self.assertIn('[reviewer] Completed', output.getvalue())

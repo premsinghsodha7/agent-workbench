@@ -31,3 +31,9 @@ Copy or link skills into the discovery location supported by your agent, followi
 ## Community skills
 
 See [community skill sources](../docs/skill-ecosystem.md) for bundled examples from Matt Pocock's skills, Superpowers, and Agentic Awesome Skills, plus an offline searchable index of their full upstream catalogs. Three selected skill texts can be used by the Python studio via an explicit team configuration; none are auto-installed.
+
+## Assurance skills
+
+- [Task decomposition](task-decomposition/SKILL.md): Map dependencies, ownership, and checks.
+- [Solution assessment](solution-assessment/SKILL.md): Compare an actual result to acceptance criteria.
+- [Improvement planning](improvement-planning/SKILL.md): Prioritize and verify improvements.

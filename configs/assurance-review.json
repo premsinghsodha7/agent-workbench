@@ -1,0 +1,8 @@
+{
+  "agents": [
+    {"role": "task-splitter", "skill": "task-decomposition"},
+    {"role": "solution-reviewer", "skill": "solution-assessment"},
+    {"role": "improvement-advisor", "skill": "improvement-planning"},
+    {"role": "security-reviewer", "skill": "defensive-security"}
+  ]
+}

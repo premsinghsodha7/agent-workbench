@@ -325,6 +325,7 @@ Review the **actual** output, source links, diff, and command results. Distingui
 - [Role catalog](../roles/README.md) and [skills catalog](../skills/README.md)
 - [Teamwork and delegation](teamwork.md) and [architecture](architecture.md)
 - [Runtime setup and project tools](runtime.md)
+- [Assurance, review, and independent checks](assurance.md)
 - [Example workflows](../examples/) and [templates](../templates/)
 - [Upstream projects](upstream.md) and [third-party licenses](../THIRD_PARTY.md)
 

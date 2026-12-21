@@ -22,3 +22,11 @@ This workbench's role and workflow files are original, lightweight guidance. Sel
 
 References inform the design; no code from these architecture examples is copied into this runtime. Automated agents remain bounded by their configured permissions and require review for consequential actions.
 - [OpenAI plugins](https://github.com/openai/plugins) contains independently licensed plugins and skills. The Apache-licensed Android emulator QA skill is vendored with its own license; see [third-party provenance](../THIRD_PARTY.md). Some other plugin paths lack a clear license and have not been copied.
+
+## Assurance references
+
+- [OpenAI Agents SDK patterns](https://github.com/openai/openai-agents-python/tree/main/examples/agent_patterns): guardrails and human approvals.
+- [OpenAI Evals](https://github.com/openai/evals): a separate evaluation framework; not installed here.
+- [Microsoft Agent Framework orchestration](https://github.com/microsoft/agent-framework/tree/main/python/samples/03-workflows/orchestrations): examples of coordination and approvals.
+
+These are references; no code from these examples was copied or executed for the assurance features. See [assurance](assurance.md) for what the workbench actually implements.

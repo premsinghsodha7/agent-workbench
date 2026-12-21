@@ -40,5 +40,42 @@ class CommunitySkillTest(unittest.TestCase):
             self.assertEqual(studio.main(), 0)
         self.assertIn('vendor/superpowers/verification-before-completion/SKILL.md', out.getvalue())
 
+class VerificationGateTest(unittest.TestCase):
+    def test_gate_requires_success_and_nonzero_tests(self):
+        self.assertTrue(studio.evaluate_unittest('exit_code=0\nRan 2 tests in 0.01s\n\nOK\n'))
+        self.assertTrue(studio.evaluate_unittest('exit_code=0\nRan 1 test in 0.01s\n'))
+        for output in ('exit_code=0\nRan 0 tests in 0.01s\n', 'exit_code=1\nRan 2 tests in 0.01s\n', 'Command timed out', 'exit_code=0\nOK'):
+            with self.subTest(output=output):
+                self.assertFalse(studio.evaluate_unittest(output))
+
+    def test_gate_needs_explicit_command_permission(self):
+        with patch('sys.argv', ['studio.py', '--dry-run', '--require-unittest-pass', 'example']), contextlib.redirect_stderr(io.StringIO()) as out:
+            self.assertEqual(studio.main(), 2)
+        self.assertIn('requires --allow-unittest', out.getvalue())
+
+    def test_gate_overrides_claimed_success(self):
+        import tempfile
+        from pathlib import Path
+        async def successful_team(*args, **kwargs):
+            return ['## specialist\nClaimed success'], 'Success', None
+        with tempfile.TemporaryDirectory() as directory:
+            Path(directory, 'allowed.txt').write_text('example')
+            argv = ['studio.py', '--project', directory, '--allow-file', 'allowed.txt', '--allow-unittest', '--require-unittest-pass', 'example']
+            for output, expected in [('exit_code=1\nRan 1 test in 0.1s\nFAILED', 1), ('exit_code=0\nRan 1 test in 0.1s\nOK', 0)]:
+                with self.subTest(output=output), patch('sys.argv', argv), patch.dict('os.environ', {'OPENAI_API_KEY': 'synthetic'}), patch.object(studio, 'run_team', successful_team), patch.object(studio.ProjectFiles, 'run_unittest', return_value=output), contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(studio.main(), expected)
+
+    def test_failed_agent_skips_independent_gate(self):
+        import tempfile
+        from pathlib import Path
+        async def failed_team(*args, **kwargs):
+            return ['## specialist\nFailed'], None, 'Specialist failed.'
+        with tempfile.TemporaryDirectory() as directory:
+            Path(directory, 'allowed.txt').write_text('example')
+            argv = ['studio.py', '--project', directory, '--allow-file', 'allowed.txt', '--allow-unittest', '--require-unittest-pass', 'example']
+            with patch('sys.argv', argv), patch.dict('os.environ', {'OPENAI_API_KEY': 'synthetic'}), patch.object(studio, 'run_team', failed_team), patch.object(studio.ProjectFiles, 'run_unittest') as gate, contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(studio.main(), 1)
+                gate.assert_not_called()
+
 if __name__ == '__main__':
     unittest.main()

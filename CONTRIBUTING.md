@@ -14,4 +14,4 @@ For a change:
 
 Project test execution is not sandboxed; run untrusted tests only in an appropriately isolated environment. Please avoid filing exploitable vulnerability details in a public issue. A dedicated private security reporting channel has not yet been established.
 
-The repository currently has third-party licenses for vendored material but no project-wide license for first-party files. A contributor should not assume a license has been granted for those files.
+First-party project files are licensed under the [MIT License](LICENSE). By submitting a contribution for inclusion, you agree to license your contribution under those terms and confirm that you have the right to submit it. Vendored third-party components retain their own licenses; see [THIRD_PARTY.md](THIRD_PARTY.md).

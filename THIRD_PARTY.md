@@ -1,5 +1,7 @@
 # Third-party components
 
+The root [MIT License](LICENSE) applies to first-party project files. The components below retain their own upstream licenses and notices.
+
 ## Anthropic example skills
 
 The unmodified directories under `vendor/anthropic-skills/` come from [anthropics/skills](https://github.com/anthropics/skills), commit `c82f95bc9d46711013adb11f692bcd915f559ce0`: `internal-comms`, `frontend-design`, and `webapp-testing`. Each directory includes its upstream Apache 2.0 `LICENSE.txt` and associated supporting files. Preserve these files and notices when redistributing. Review their instructions, dependencies, and host compatibility before use; they were originally written for Claude and are not automatically loaded by the studio runtime.

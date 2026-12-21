@@ -62,4 +62,4 @@ Run `python3 scripts/check.py` and `python3 -m unittest discover -s tests` for o
 
 ## Contributing and licensing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for validation and reporting guidance. Vendored components retain their own licenses, listed in [THIRD_PARTY.md](THIRD_PARTY.md). A project-wide license for first-party files has not yet been selected.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for validation and reporting guidance. First-party work is available under the [MIT License](LICENSE). Vendored components retain their own licenses, listed in [THIRD_PARTY.md](THIRD_PARTY.md).

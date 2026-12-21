@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a reproducible problem in the workbench or studio.
+body:
+  - type: markdown
+    attributes:
+      value: Please remove API keys, private project data, and personal information from reports and logs.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem and the outcome you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal example, command, and sanitized output where useful.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system, Python version, and agent host
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context

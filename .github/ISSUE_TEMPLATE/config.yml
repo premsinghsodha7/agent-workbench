@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/premsinghsodha7/agent-workbench/security/advisories
+    about: Use GitHub private vulnerability reporting; do not disclose unpatched details in a public issue.

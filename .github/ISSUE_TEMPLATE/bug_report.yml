@@ -3,7 +3,7 @@ description: Report a reproducible problem in the workbench or studio.
 body:
   - type: markdown
     attributes:
-      value: Please remove API keys, private project data, and personal information from reports and logs.
+      value: Please remove API keys, private project data, and personal information from reports and logs. For vulnerabilities, use the private reporting route in SECURITY.md instead of a public issue.
   - type: textarea
     id: description
     attributes:

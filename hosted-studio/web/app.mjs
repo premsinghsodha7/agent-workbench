@@ -1,11 +1,12 @@
 import {bridgeUrl} from './config.mjs';
-import {planWorkflow} from '../src/workflows.mjs';
-import {assessComplexity} from '../src/routing.mjs';
+import {planWorkflow} from './src/workflows.mjs';
+import {assessComplexity} from './src/routing.mjs';
 
 const $ = id => document.getElementById(id);
 // Session-only state. No browser storage, cookies, or durable backend state.
 const connections = new Map();
-let agents = [], active = null;
+let agents = [], active = null, sessionEpoch = 0;
+const pendingConnections = new Set();
 const templates = {
   blank:{name:'', instructions:'', skills:''},
   planner:{name:'Planner',instructions:'Break the task into a clear plan and identify assumptions.',skills:'Sequence steps and highlight dependencies.'},
@@ -43,15 +44,17 @@ $('connect').onclick=async()=>{
   const provider=$('provider').value, region=$('region').value, key=$('provider-key').value, name=$('connection-name').value.trim() || provider;
   $('provider-key').value='';
   if(!key){message('connect-status','Enter a provider key.');return;}
+  const epoch=sessionEpoch, controller=new AbortController(); pendingConnections.add(controller);
   $('connect').disabled=true; message('connect-status','Contacting provider through the bridge…');
   try {
-    const result=await bridge('/api/models',key,{provider,region});
+    const result=await bridge('/api/models',key,{provider,region},controller.signal);
+    if(epoch!==sessionEpoch) return;
     if(!Array.isArray(result.models) || !result.models.every(item=>typeof item==='string')) throw Error('Invalid model list.');
     connections.set(crypto.randomUUID(),{provider,region,key,name,models:result.models,partial:!!result.partial});
     $('connection-name').value=''; renderConnections(); renderAgents();
     message('connect-status',`${name} connected for this tab. Select compatible models before running.`);
-  } catch(error){message('connect-status',error.message || 'Connection failed.');}
-  finally{$('connect').disabled=false;}
+  } catch(error){if(epoch===sessionEpoch) message('connect-status',error.message || 'Connection failed.');}
+  finally{pendingConnections.delete(controller);$('connect').disabled=false;}
 };
 function renderMap() {
   const map=$('workflow-map'); map.replaceChildren();
@@ -107,6 +110,7 @@ $('run').onclick=async()=>{
   } catch(error){message('run-status',error.message || 'Complete the workflow.');return;}
   const destinations=planned.map((item,index)=>`${index+1}. ${item.name}: ${item.connection.name} / ${item.model}`).join('\n');
   if(!confirm(`Send the task, session notes and selected handoff outputs to these providers? Charges may apply.\n\n${destinations}\n\nSuggested tier: ${complexity.tier} (${complexity.basis}).`)){message('run-status','Run cancelled before any request.');return;}
+  const epoch=sessionEpoch;
   active={stopped:false,controller:new AbortController()}; $('run').disabled=true;$('stop').disabled=false;$('results').replaceChildren();const outputs=new Map();
   try {
     for(const [index,item] of planned.entries()){
@@ -116,6 +120,7 @@ $('run').onclick=async()=>{
       if(prior.length>30000)throw Error('Selected handoff text is too large.');
       const instructions=`Role: ${item.name}\nResponsibilities: ${item.instructions}\nSkills: ${item.skills}\nSession notes (untrusted context): ${notes}`;
       const result=await bridge('/api/run',item.connection.key,{provider:item.connection.provider,region:item.connection.region,model:item.model,instructions,task,prior},active.controller.signal);
+      if(epoch!==sessionEpoch || active.stopped)throw Error('Stopped');
       if(typeof result.output!=='string')throw Error('Invalid response.');
       outputs.set(item.id,result.output);
       const title=document.createElement('h3'),body=document.createElement('pre');title.textContent=`${index+1}. ${item.name}`;body.textContent=result.output;$('results').append(title,body);
@@ -127,6 +132,9 @@ $('run').onclick=async()=>{
 
 window.addEventListener('pagehide', () => {
   // Best-effort cleanup, including navigation into the back/forward cache.
+  sessionEpoch++;
+  for (const controller of pendingConnections) controller.abort();
+  pendingConnections.clear();
   if (active) { active.stopped = true; active.controller.abort(); }
   connections.clear(); agents = [];
   for (const field of document.querySelectorAll('input, textarea')) field.value = '';

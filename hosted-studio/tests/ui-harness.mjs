@@ -7,10 +7,11 @@ import {handle} from '../src/worker.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const files = new Map([
   ['/web/', ['web/index.html','text/html']], ['/web/style.css',['web/style.css','text/css']],
-  ['/web/app.mjs',['web/app.mjs','text/javascript']], ['/src/workflows.mjs',['src/workflows.mjs','text/javascript']],
-  ['/src/routing.mjs',['src/routing.mjs','text/javascript']],
+  ['/web/app.mjs',['web/app.mjs','text/javascript']], ['/web/src/workflows.mjs',['src/workflows.mjs','text/javascript']],
+  ['/web/src/routing.mjs',['src/routing.mjs','text/javascript']],
 ]);
-const fakeFetch = async (url) => {
+const fakeFetch = async (url, options) => {
+  if (options.headers.Authorization === 'Bearer test-slow') await new Promise(resolve => setTimeout(resolve, 1500));
   let body;
   if (url.includes('/models') || url.includes('/foundation-models')) body = url.includes('bedrock.') ? {modelSummaries:[{modelId:'synthetic-bedrock'}]} : {data:[{id:url.includes('anthropic')?'synthetic-claude':'synthetic-openai'}]};
   else if (url.includes('anthropic.com')) body={content:[{type:'text',text:'Synthetic Anthropic output'}]};

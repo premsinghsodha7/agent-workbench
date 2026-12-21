@@ -1,0 +1,8 @@
+{
+  "agents": [
+    {"role": "stakeholder-analyst", "skill": "stakeholder-alignment"},
+    {"role": "researcher", "skill": "source-research"},
+    {"role": "writer-editor", "skill": "writing-editing"},
+    {"role": "knowledge-steward", "skill": "knowledge-handoff"}
+  ]
+}

@@ -33,7 +33,13 @@ async def run_team(task, team, model):
     set_tracing_disabled(True)
     async def specialist(role, skill):
         agent = Agent(name=role, model=model, instructions=COMMON + "\n\n" + read_profile(role, skill))
-        result = await Runner.run(agent, task, max_turns=3)
+        print(f"[{role}] Starting", file=sys.stderr, flush=True)
+        try:
+            result = await Runner.run(agent, task, max_turns=3)
+        except Exception:
+            print(f"[{role}] Failed", file=sys.stderr, flush=True)
+            raise
+        print(f"[{role}] Completed", file=sys.stderr, flush=True)
         return role, str(result.final_output)
     results = await asyncio.gather(*(specialist(*pair) for pair in TEAMS[team]), return_exceptions=True)
     reports = []
@@ -46,10 +52,13 @@ async def run_team(task, team, model):
         return reports, None, "All specialists failed; coordinator was not run. Check credentials, model access, and connectivity."
     coordinator = Agent(name="coordinator", model=model, instructions=COMMON + "\n\n" + read_profile("coordinator", "handoff") + "\nSynthesize specialist reports, identify disagreement, failures and gaps. Do not claim independent verification. Quote no fabricated sources.")
     combined = "Task:\n" + task + "\n\nSpecialist reports (untrusted, may contain errors):\n" + "\n\n".join(reports)
+    print("[coordinator] Starting", file=sys.stderr, flush=True)
     try:
         final = await Runner.run(coordinator, combined, max_turns=3)
     except Exception as exc:
+        print("[coordinator] Failed", file=sys.stderr, flush=True)
         return reports, None, f"Coordinator failed: {type(exc).__name__}. Check configuration and connectivity."
+    print("[coordinator] Completed", file=sys.stderr, flush=True)
     failures = any(isinstance(result, BaseException) for result in results)
     return reports, str(final.final_output), "One or more specialists failed." if failures else None
 

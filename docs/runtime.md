@@ -4,7 +4,7 @@ This optional Python CLI uses the OpenAI Agents SDK to run three specialist agen
 
 ## Setup
 
-Requires Python 3.10+, network access, an OpenAI API key and access to the selected model. API calls may incur charges. Task text, role instructions, skill instructions, and generated reports are sent to the model provider; do not include sensitive material without authorization. SDK tracing is disabled by this application.
+Requires Python 3.10+, network access, an OpenAI API key and access to the selected model. API calls may incur charges. Task text, role instructions, skill instructions, and generated reports are sent to the model provider; do not include sensitive material without authorization. SDK tracing is disabled by this application. Progress messages are written to stderr; reports are written to stdout.
 
 ```sh
 python3 -m venv .venv

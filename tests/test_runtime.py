@@ -1,4 +1,6 @@
 import asyncio
+import contextlib
+import io
 import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
@@ -49,3 +51,13 @@ class RuntimeTest(unittest.TestCase):
         self.assertIsNone(result)
         self.assertIn('coordinator was not run', error)
         self.assertNotIn('coordinator', called)
+
+    def test_progress_reports_specialists_and_coordinator(self):
+        async def fake_run(agent, content, **kwargs):
+            return SimpleNamespace(final_output='done')
+        output = io.StringIO()
+        with patch.object(agents.Runner, 'run', side_effect=fake_run), contextlib.redirect_stderr(output):
+            asyncio.run(studio.run_team('example', 'software', 'gpt-4.1-mini'))
+        self.assertIn('[software-architect] Starting', output.getvalue())
+        self.assertIn('[software-architect] Completed', output.getvalue())
+        self.assertIn('[coordinator] Completed', output.getvalue())

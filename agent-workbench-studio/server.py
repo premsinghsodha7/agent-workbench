@@ -156,6 +156,16 @@ class Handler(BaseHTTPRequestHandler):
         origin = f'http://127.0.0.1:{self.server.server_port}'
         if (self.path not in ('/run', '/workspace/save', '/workspace/load', '/workspace/clear', '/credential/connect', '/credential/disconnect', '/models', '/session') or not self.authorized_host() or
                 self.headers.get('X-Session') != TOKEN or self.headers.get('Origin') not in (origin, HOSTED_ORIGIN)):
+            # Drain a small already-sent body before closing so clients can read the rejection.
+            try:
+                length = int(self.headers.get('Content-Length', '0'))
+                if 0 < length <= MAX_BODY:
+                    self.connection.settimeout(1)
+                    self.rfile.read(length)
+            except (OSError, ValueError):
+                pass
+            finally:
+                self.connection.settimeout(None)
             self.reply(403, {'error': 'Session or origin rejected. Restart the studio.'})
             return
         try:

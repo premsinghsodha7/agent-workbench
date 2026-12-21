@@ -28,6 +28,10 @@ For Codex project-scoped installation, see the [Codex workspace guide](../docs/C
 - [learning-design](learning-design/SKILL.md): Design an actionable learning experience.
 - [facilitation](facilitation/SKILL.md): Prepare a structured discussion and capture decisions.
 
+- [release-readiness](release-readiness/SKILL.md): Prepare and verify a release without conflating a draft with publication.
+- [plugin-evaluation](plugin-evaluation/SKILL.md): Assess a plugin's provenance, permissions, and host compatibility.
+- [ci-diagnosis](ci-diagnosis/SKILL.md): Investigate CI queues, failures, and required checks.
+
 ## Community skills
 
 See [community skill sources](../docs/skill-ecosystem.md) for bundled examples from Matt Pocock's skills, Superpowers, and Agentic Awesome Skills, plus an offline searchable index of their full upstream catalogs. Three selected skill texts can be used by the Python studio via an explicit team configuration; none are auto-installed.

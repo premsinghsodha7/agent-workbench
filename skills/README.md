@@ -50,3 +50,29 @@ See [community skill sources](../docs/skill-ecosystem.md) for bundled examples f
 - [Improvement planning](improvement-planning/SKILL.md): Prioritize and verify improvements.
 - [Team orchestration](team-orchestration/SKILL.md): Coordinate scoped work and integrate evidence with optional delegation.
 - [Retrospective](retrospective/SKILL.md): Review evidence and propose a verifiable improvement.
+
+## More specialist workflows
+
+- [incident-response](incident-response/SKILL.md): Investigate an active service incident and prepare a safe, evidence-based response.
+- [dependency-upgrade](dependency-upgrade/SKILL.md): Plan and verify a dependency upgrade while preserving compatibility and rollback options.
+- [api-contract-review](api-contract-review/SKILL.md): Review or change an API contract for compatibility, errors, and consumer impact.
+- [performance-investigation](performance-investigation/SKILL.md): Investigate a measured performance problem with reproducible benchmarks and correctness checks.
+- [experiment-design](experiment-design/SKILL.md): Design or assess an experiment that can answer a product or operational question.
+- [meeting-synthesis](meeting-synthesis/SKILL.md): Turn supplied meeting material into accurate decisions, action items, and open questions.
+- [decision-record](decision-record/SKILL.md): Create or update a concise decision record that captures options and tradeoffs.
+- [knowledge-base-curation](knowledge-base-curation/SKILL.md): Organize a knowledge base so readers can find current, evidence-backed guidance.
+
+See [skill examples](../docs/skill-examples.md) for practical prompts and combinations.
+
+## Software delivery skills
+
+- [frontend-delivery](frontend-delivery/SKILL.md): Implement and verify a web interface against user journeys, design constraints, and supported browsers.
+- [backend-delivery](backend-delivery/SKILL.md): Implement a backend capability with reliable data handling and clear operational behavior.
+- [database-migration](database-migration/SKILL.md): Plan and verify a database schema or data migration with compatibility and recovery in mind.
+- [pipeline-delivery](pipeline-delivery/SKILL.md): Create or refine a CI/CD pipeline with trustworthy checks and controlled deployment permissions.
+- [infrastructure-change](infrastructure-change/SKILL.md): Plan or implement an infrastructure-as-code change with reviewable impact and recovery.
+- [web-security-review](web-security-review/SKILL.md): Review a web application change for common defensive security and privacy risks.
+- [software-test-strategy](software-test-strategy/SKILL.md): Choose and implement a proportionate test strategy for a software change.
+- [production-readiness](production-readiness/SKILL.md): Assess operational readiness of a service or feature before an authorized release.
+- [data-pipeline-delivery](data-pipeline-delivery/SKILL.md): Design or change a data pipeline with clear data contracts, quality checks, and recovery.
+- [design-system-delivery](design-system-delivery/SKILL.md): Create or refine reusable interface components while maintaining accessibility and design consistency.

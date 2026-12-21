@@ -57,3 +57,13 @@ The complete upstream catalogs are not integrated into the runtime. To use a dif
 - [OpenAI plugins](https://github.com/openai/plugins): independently licensed plugins and skills; Android emulator QA is already vendored here.
 
 Review licenses per directory and host compatibility before importing additional material. Project popularity does not establish the quality or safety of every skill.
+
+## Research notes: choosing future imports
+
+- The [Agent Skills specification](https://agentskills.io/specification) defines the portable folder and metadata format; individual hosts still decide discovery and execution behavior.
+- [OpenAI's plugins repository](https://github.com/openai/plugins) is the current upstream for Codex examples. The older [openai/skills catalog](https://github.com/openai/skills) identifies itself as deprecated and points to plugins; individual skill licenses still need review.
+- [Anthropic's skills catalog](https://github.com/anthropics/skills) and [Superpowers](https://github.com/obra/superpowers) provide additional examples. Some selections are already vendored here with pinned provenance; do not assume all their contents share one license or are installed by this project.
+
+The new first-party playbooks are original MIT-licensed work. These links are references, not an assertion that additional upstream skills were copied, audited, or tested. Before adding a third-party skill, inspect its exact license, source, dependencies, scripts, host assumptions, and permissions, then record attribution and a pinned revision.
+
+For additional lifecycle patterns, [Microsoft's agentic SDLC starter](https://github.com/microsoft/agentic-sdlc-starter) illustrates repository-based context and staged prompts, while [Microsoft's skills catalog](https://github.com/microsoft/skills) contains technology-specific examples. These are research references only; no files from either source were imported or tested here. Review exact licenses, dependencies, and host permissions before any future import.

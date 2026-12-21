@@ -41,7 +41,7 @@ def record(path, outcome, verification, issue):
     require_posix_flags()
     entry = validate({'timestamp': datetime.now(timezone.utc).isoformat(), 'outcome': outcome,
                       'verification': verification, 'issue': issue})
-    flags = os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK
+    flags = os.O_RDWR | os.O_APPEND | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK
     fd = os.open(path, flags, 0o600)
     try:
         info = os.fstat(fd)
@@ -49,6 +49,8 @@ def record(path, outcome, verification, issue):
             raise ValueError('History must be a regular file with one hard link.')
         if info.st_mode & 0o077:
             raise ValueError('History file must not be accessible to group or others.')
+        if info.st_size and os.pread(fd, 1, info.st_size - 1) != b'\n':
+            raise ValueError('History must end with a newline before appending.')
         data = (json.dumps(entry, separators=(',', ':')) + '\n').encode('utf-8')
         if info.st_size + len(data) > MAX_HISTORY_BYTES:
             raise ValueError('History would exceed 1 MiB.')

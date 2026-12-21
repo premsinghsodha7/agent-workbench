@@ -28,6 +28,18 @@ class LearningReviewTest(unittest.TestCase):
         self.assertTrue(any('task briefs' in s for s in suggestions))
         self.assertTrue(any('verification' in s for s in suggestions))
 
+    def test_rejects_append_without_final_newline_without_modifying_history(self):
+        review.record(self.history, 'complete', 'passed', 'none')
+        original = self.history.read_bytes().rstrip(b'\n')
+        self.history.write_bytes(original)
+        self.assertEqual(len(review.load_history(self.history)), 1)
+        with self.assertRaisesRegex(ValueError, 'end with a newline'):
+            review.record(self.history, 'blocked', 'not-run', 'other')
+        self.assertEqual(self.history.read_bytes(), original)
+        self.history.write_bytes(original + b'\n')
+        review.record(self.history, 'blocked', 'not-run', 'other')
+        self.assertEqual(len(review.load_history(self.history)), 2)
+
     def test_rejects_unexpected_data_and_does_not_echo_it(self):
         self.history.write_text(json.dumps({'task': 'private sample'}) + '\n')
         with self.assertRaises(ValueError) as exc:

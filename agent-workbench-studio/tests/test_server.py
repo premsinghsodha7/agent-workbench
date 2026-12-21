@@ -46,6 +46,7 @@ class ServerTests(unittest.TestCase):
         code, headers, page = self.request('/?session=' + studio.TOKEN)
         self.assertEqual(code, 200)
         self.assertIn(b'Workflow editor', page)
+        self.assertEqual(self.request('/app.js?v=loopback-1')[0], 200)
         self.assertEqual(headers['Cache-Control'], 'no-store')
         self.assertIn("frame-ancestors 'none'", headers['Content-Security-Policy'])
         self.assertEqual(self.request('/?session=wrong')[0], 404)

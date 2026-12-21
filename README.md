@@ -92,6 +92,8 @@ The portable playbooks can also be used with other agent hosts and models. This 
 | [Roles](roles/README.md) · [Skills](skills/README.md) | Reusable responsibilities and workflows |
 | [Templates](templates/) · [Examples](examples/) | Task briefs, plans, handoffs, and recipes |
 | [Runtime guide](docs/runtime.md) | Setup, configuration, tools, and limitations |
+| [Agent setup](docs/AGENT-SETUP.md) | Install selected skills for supported agent hosts |
+| [Learning from work](docs/LEARNING.md) | Opt-in local retrospectives and suggestions |
 | [Community skill catalogs](docs/skill-ecosystem.md) | Search and use selected upstream skills |
 | [Assurance guide](docs/assurance.md) | Task splitting, independent checks, review, and security limits |
 | [Upstream and licenses](THIRD_PARTY.md) | Provenance of bundled components |

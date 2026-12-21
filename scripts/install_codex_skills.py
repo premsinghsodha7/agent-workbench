@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Preview or install selected first-party Workbench skills into a Codex project."""
+"""Preview or install first-party Workbench skills into a supported agent project."""
 import argparse
 import re
 import shutil
@@ -8,14 +8,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / 'skills'
+HOST_DIRS = {'codex': '.agents', 'antigravity': '.agents', 'claude': '.claude', 'gemini': '.gemini'}
 
 
 def available_skills():
     return sorted(p.name for p in SKILLS.iterdir() if p.is_dir() and not p.is_symlink() and not (p / 'SKILL.md').is_symlink() and (p / 'SKILL.md').is_file())
 
 
-def plan_install(target, names):
+def plan_install(target, names, host='codex'):
     """Validate every destination before creating anything."""
+    if host not in HOST_DIRS:
+        raise ValueError(f'Unsupported host: {host}')
     target = Path(target)
     if target.is_symlink() or not target.is_dir():
         raise ValueError('Target must be an existing, non-symlink directory.')
@@ -26,7 +29,7 @@ def plan_install(target, names):
     for name in names:
         if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name) or name not in known:
             raise ValueError(f'Unknown or invalid skill: {name}')
-    agents_dir = target / '.agents'
+    agents_dir = target / HOST_DIRS[host]
     skills_dir = agents_dir / 'skills'
     for path in (agents_dir, skills_dir):
         if path.is_symlink() or (path.exists() and not path.is_dir()):
@@ -38,8 +41,8 @@ def plan_install(target, names):
     return skills_dir, destinations
 
 
-def install(target, names, apply=False):
-    skills_dir, destinations = plan_install(target, names)
+def install(target, names, apply=False, host='codex'):
+    skills_dir, destinations = plan_install(target, names, host=host)
     if not apply:
         return destinations
     skills_dir.mkdir(parents=True, exist_ok=True)
@@ -56,6 +59,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--list', action='store_true', help='List first-party skills available for installation')
     parser.add_argument('--target', help='Existing project directory')
+    parser.add_argument('--host', choices=tuple(HOST_DIRS), default='codex', help='Agent host (default: codex)')
     parser.add_argument('--skill', action='append', default=[], help='First-party skill name; repeat to select several')
     parser.add_argument('--all', action='store_true', help='Select every first-party skill')
     parser.add_argument('--apply', action='store_true', help='Write files; otherwise only preview')
@@ -69,7 +73,7 @@ def main(argv=None):
         parser.error('Provide --target and either --all or one or more --skill options')
     names = available_skills() if args.all else args.skill
     try:
-        destinations = install(args.target, names, apply=args.apply)
+        destinations = install(args.target, names, apply=args.apply, host=args.host)
     except (ValueError, OSError) as exc:
         print(f'Installation stopped: {exc}', file=sys.stderr)
         return 1

@@ -1,6 +1,6 @@
 # Build your Codex workspace
 
-Use Agent Workbench as a set of reusable project skills and role guides inside a project you already own. The setup is local, preview-first, and does not need an OpenAI API key. Codex itself needs its own supported sign-in and permissions.
+Use Agent Workbench as a set of reusable project skills and role guides inside a project you already own. For Claude Code, Gemini CLI, and Antigravity, see [agent setup](AGENT-SETUP.md). The setup is local, preview-first, and does not need an OpenAI API key. Codex itself needs its own supported sign-in and permissions.
 
 ```mermaid
 flowchart LR

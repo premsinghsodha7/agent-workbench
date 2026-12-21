@@ -38,3 +38,4 @@ See [community skill sources](../docs/skill-ecosystem.md) for bundled examples f
 - [Solution assessment](solution-assessment/SKILL.md): Compare an actual result to acceptance criteria.
 - [Improvement planning](improvement-planning/SKILL.md): Prioritize and verify improvements.
 - [Team orchestration](team-orchestration/SKILL.md): Coordinate scoped work and integrate evidence with optional delegation.
+- [Retrospective](retrospective/SKILL.md): Review evidence and propose a verifiable improvement.

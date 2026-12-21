@@ -73,3 +73,7 @@ Community skills can be selected explicitly; see [community skill sources](skill
 ## Independent unittest gate
 
 Add `--require-unittest-pass` together with `--allow-unittest` to rerun the fixed unittest command after successful agent stages. The gate requires exit code zero and a standard summary with at least one test; otherwise the CLI exits nonzero regardless of the agent's claim. It is skipped if an agent stage already failed. Test output is capped and the process group is terminated on timeout or excessive output, but the command remains unsandboxed. See [the assurance guide](assurance.md#independently-gate-python-tests) for an example and limitations.
+
+## Optional learning history
+
+Pass `--learning-history /path/to/private/history.jsonl` to a live run to record a timestamp and minimal outcome, gate-verification, and issue labels locally. No task text or model response is stored in that file. Run `python3 scripts/learning_review.py analyze --file /path/to/private/history.jsonl` to produce simple suggestions. A completed run does not prove task success; review evidence before acting. See [learning from work](LEARNING.md) for privacy, file permissions, and limitations.

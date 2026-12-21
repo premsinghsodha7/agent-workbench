@@ -136,7 +136,8 @@ $('connect').onclick = async () => {
   try {
     const response = await fetch(endpoint('/credential/connect'), {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Session': token}, body: JSON.stringify({key, provider: $('provider').value})});
     if (!response.ok) throw Error('Key could not be connected.');
-    $('credential-status').textContent = 'Session key connected. Model access has not been verified.';
+    $('credential-status').textContent = 'Session key connected. Fetching available models; endpoint access is not yet verified.';
+    $('discover').click();
   } catch (error) { $('credential-status').textContent = error.message; }
   finally { $('api-key').value = ''; }
 };

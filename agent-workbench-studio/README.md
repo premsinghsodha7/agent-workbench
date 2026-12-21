@@ -1,24 +1,42 @@
 # Agent Workbench Studio
 
-An independent, single-user local prototype for assembling text-only roles and running a sequential workflow. This directory does not modify AgentPilot or the existing Workbench Python runtime.
+A local-first early product for building a workplace of text-only roles, connecting their outputs, routing tasks to user-chosen models, and retaining editable lessons. It is a separate product from AgentPilot and the existing Workbench Python runtime.
 
-## Start
+## Start the companion
 
-Requires Python 3.10+ and an OpenAI API key with model access. In a private terminal, use your secret manager to set `OPENAI_API_KEY` in the environment, then run:
+Requires Python 3.10+. Run from the repository root:
 
 ```sh
 python3 agent-workbench-studio/server.py
 ```
 
-The browser opens a private loopback URL; keep it private. You can connect a key using the password field in the UI; it is sent over loopback to the local server and held in process memory for the active server session. The field is cleared after connection, and the server does not deliberately log or save the key. Disconnect clears the session key for future requests; in-flight requests may continue, and memory may not be securely erased. A key configured in `OPENAI_API_KEY` is used as a fallback after disconnect; stop the server and clear your shell environment separately to remove that access. A connected session key takes precedence. Environment variables, browser processes and a compromised local account are not secure vaults. Avoid putting a key directly in a command or shell history. No API key is needed to arrange a workflow.
+The browser opens a private loopback URL. The local interface works without a hosted site. To use the GitHub Pages interface, choose **Copy companion link** in the local interface and paste it into the hosted page's **Connect companion** field. This link is a session credential: anyone who has it and access to your computer can control that local session. Do not share it. The hosted page is authorized by exact origin; arbitrary sites cannot connect. Browser local-network permissions or restrictions may prevent the connection. The hosted UI requires this companion and is not a multi-user cloud backend.
 
-Enter a model ID, create roles with responsibilities and skill instructions, arrange them with the arrows, and enter a task. Run asks for consent before sending task and role instructions to OpenAI; subsequent steps also receive the immediately previous response. Requests may incur charges. Each successful output is displayed as untrusted text. A failure stops later steps; completed calls may have incurred charges. Completion means text was returned, not that its claims are true.
+## Models and credentials
 
-## Storage and boundaries
+OpenAI and Anthropic keys can be entered in the UI for the current server session, or provided as `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` environment variables before launch. UI-entered keys are sent over loopback to the companion and held in process memory, never intentionally logged or saved. Disconnect clears the selected provider's session key for future requests; an in-flight request may continue, and Python cannot guarantee secure memory erasure. An environment key remains available as a fallback until the server stops. The hosted page, browser process, extensions and a compromised local account are not secret vaults.
 
-Save stores one workspace unencrypted at `~/.agent-workbench-studio/workspace.json`, and Load saved restores it after restarting the server. Saving replaces the previous saved workspace; it uses an atomic replacement and, on Unix, a private directory and file. The server refuses an existing workspace directory that is not private or owned by the current user. Clear saved deletes the file but not backups, filesystem snapshots or current fields. Export/import remains available; exports are also unencrypted. Workspace fields may themselves contain sensitive text; do not put credentials or unauthorized data in them. Run outputs are held in the current tab only.
+AWS Bedrock uses the local AWS credential chain and configured region, not the UI key field. Install the optional dependency in your own environment:
 
-Only OpenAI Chat Completions is implemented. There are no tools, file access for models, browser automation, automatic actions, multi-user accounts, scheduling, durable key storage, execution sandbox, or AgentPilot integration. Roles and skills are instructions, not security controls. Model input and outputs may contain prompt injection; no model output is executed. There is no cancellation of an in-flight provider request. A refresh loses the private session URL; restart the server to open a new one. The loopback server checks a random session token, origin and host, but is not designed for shared machines, remote deployment or a compromised local account. The private URL is a credential for the local session; do not share it.
+```sh
+python3 -m pip install -r agent-workbench-studio/requirements-bedrock.txt
+```
+
+Configure AWS credentials and permissions separately, then choose the AWS region in the UI. AWS's credential chain can invoke credential processes defined in local configuration. **Fetch available models** calls the selected provider's model-listing API; Anthropic is limited to the first 100 entries, and Bedrock lists text-output foundation models, not every inference profile. A listing does not prove that a model supports this app's text endpoint or that the account has inference access. Bedrock uses Converse; users may enter a compatible inference profile ID manually. Live provider and AWS account behavior have not been verified.
+
+Choose standard and optional complex model IDs. A visible keyword/length heuristic chooses between them based on the task; this does not assess true task difficulty, model quality, cost, or capabilities. The chosen provider and model are shown before confirmation. Calls may incur charges.
+
+## Workplace and learning
+
+Create roles from editable templates or from scratch. For each role, select the other role outputs it should receive. Independent branches and joins run in dependency order, one model call at a time. Cycles are rejected before consent; a failure stops remaining calls. Each role receives the task, your learning notes and selected predecessor outputs. The diagram is a summary; the checkboxes edit connections. No model is executed until the user confirms the run.
+
+Add review feedback to the editable learning notes and save the workspace to reuse it. This is transparent, user-authored context, not model training, autonomous research, or automatic modification of roles. Model output is untrusted and can be wrong. Role/skill templates are instructions, not verified capabilities or security controls. There is no plugin installation, file access, browser automation, shell access, autonomous actions or AgentPilot integration in this slice.
+
+## Storage and limits
+
+Save stores one workspace unencrypted at `~/.agent-workbench-studio/workspace.json`; **Load saved** restores it after restart. Saving replaces the prior workspace; Unix files and directory are owner-restricted, and replacement is atomic. The server refuses an existing workspace directory that is not private or owned by the current user. Clear deletes the file but not backups or snapshots. Export/import files are also unencrypted. Do not put credentials or unauthorized data in task, learning or role fields. Outputs remain in the active tab only. Model inputs are sent to the selected provider. There is no cancellation for an in-flight request; prior calls may have incurred charges after failure.
+
+The companion binds loopback, checks host, origin and a random session token, and is intended for one local user. It is not a hosted multi-user service and does not protect a compromised device or browser. Refreshing the local URL loses the session token; restart the server for a new one. Treat private links and browser history accordingly.
 
 ## Check
 
@@ -27,10 +45,8 @@ python3 -m unittest discover -s agent-workbench-studio/tests -v
 node --test agent-workbench-studio/tests/test_workflow.cjs
 ```
 
-The Python tests bind an ephemeral loopback port, use temporary workspace directories and mock the provider with a synthetic key. No real key or external provider request is used. The JavaScript tests cover validation, consent decision, order, handoffs and failure. Browser and live provider behavior require separate verification.
+Tests use temporary files, loopback HTTP and mocked providers with synthetic keys. They do not establish live provider compatibility. References: [OpenAI model list](https://developers.openai.com/api/reference/resources/models/methods/list), [Anthropic model list](https://platform.claude.com/docs/en/api/models/list), [Anthropic Messages](https://platform.claude.com/docs/en/api/messages/create), [AWS Bedrock Converse](https://docs.aws.amazon.com/boto3/latest/reference/services/bedrock-runtime/client/converse.html).
 
 ## Proposed AgentPilot boundary
 
-No integration is implemented. A future adapter should request a user-approved AgentPilot session with a task and explicit host allowlist; it should never transfer credentials, silently execute actions, or treat an agent claim as proof of completion. AgentPilot must remain responsible for its own action-by-action approvals and report an explicit user-reviewed result. Define versioned schemas and authorization with the AgentPilot owner before integration.
-
-The existing Agent Workbench repository supplies inspiration for roles and skills, but no code or content has been copied. AgentPilot remains separate.
+No integration is implemented. A future adapter must preserve AgentPilot's action-by-action approvals, pass no credentials, and distinguish user-reviewed outcomes from model claims. Agree a versioned contract before implementing it.

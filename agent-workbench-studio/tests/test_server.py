@@ -55,6 +55,17 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(self.post(data, **{'X-Session': 'wrong'})[0], 403)
         self.assertEqual(self.post(data, Host='evil.example')[0], 403)
 
+    def test_hosted_origin_is_exact_and_still_requires_session(self):
+        headers = {'Origin': studio.HOSTED_ORIGIN, 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type,x-session'}
+        request = Request(self.base + '/session', headers=headers, method='OPTIONS')
+        with urlopen(request) as response:
+            self.assertEqual(response.status, 204)
+            self.assertEqual(response.headers['Access-Control-Allow-Origin'], studio.HOSTED_ORIGIN)
+        code, headers, _ = self.post({}, path='/session', Origin=studio.HOSTED_ORIGIN, **{'X-Session': 'wrong'})
+        self.assertEqual(code, 403); self.assertEqual(headers['Access-Control-Allow-Origin'], studio.HOSTED_ORIGIN)
+        self.assertEqual(self.post({}, path='/session', Origin=studio.HOSTED_ORIGIN)[0], 200)
+        self.assertEqual(self.post({}, path='/session', Origin='https://evil.example')[0], 403)
+
     def test_invalid_input_and_missing_key_never_call_provider(self):
         with patch.dict(os.environ, {}, clear=True), patch.object(studio.urllib.request, 'urlopen') as provider:
             self.assertEqual(self.post({'model': 'm', 'role': 'r', 'task': 't'})[0], 503)
@@ -101,6 +112,50 @@ class ServerTests(unittest.TestCase):
             code, _, body = self.post({}, path='/credential/disconnect')
             self.assertEqual(code, 200); self.assertNotIn(b'synthetic-key', body)
             self.assertEqual(self.post({'model': 'm', 'role': 'r', 'task': 't'})[0], 503)
+
+    def test_bedrock_discovery_and_converse_are_delegated_to_aws_sdk(self):
+        calls = []
+        class Client:
+            def list_foundation_models(self, **kwargs):
+                calls.append(('list', kwargs)); return {'modelSummaries': [{'modelId':'test-model'}]}
+            def converse(self, **kwargs):
+                calls.append(('converse', kwargs)); return {'output': {'message': {'content': [{'text':'Mock Bedrock result'}]}}}
+        def client(service, region):
+            self.assertIn(service, ('bedrock', 'bedrock-runtime')); self.assertEqual(region, 'us-east-1'); return Client()
+        with patch.object(studio, 'bedrock_client', side_effect=client):
+            code, _, body = self.post({'provider':'bedrock', 'region':'us-east-1'}, path='/models')
+            self.assertEqual(code, 200); self.assertEqual(json.loads(body)['models'], ['test-model'])
+            code, _, body = self.post({'provider':'bedrock', 'region':'us-east-1', 'model':'test-model', 'role':'r', 'task':'t'})
+            self.assertEqual(code, 200); self.assertEqual(json.loads(body)['output'], 'Mock Bedrock result')
+        self.assertEqual(calls[1][1]['modelId'], 'test-model')
+        self.assertEqual(self.post({'provider':'bedrock', 'region':'http://bad'}, path='/models')[0], 502)
+
+    def test_anthropic_model_discovery_and_message_with_synthetic_key(self):
+        with patch.dict(os.environ, {}, clear=True), patch.object(studio, 'ANTHROPIC_SESSION_KEY', None):
+            self.assertEqual(self.post({'provider': 'anthropic', 'key': 'synthetic-anthropic'}, path='/credential/connect')[0], 200)
+            def fake_provider(request, timeout):
+                self.assertEqual(request.get_header('X-api-key'), 'synthetic-anthropic')
+                self.assertEqual(request.get_header('Anthropic-version'), '2023-06-01')
+                if '/models?' in request.full_url:
+                    return io.BytesIO(b'{"data":[{"id":"claude-test"}],"has_more":true}')
+                self.assertEqual(request.full_url, 'https://api.anthropic.com/v1/messages')
+                self.assertEqual(json.loads(request.data)['model'], 'claude-test')
+                return io.BytesIO(b'{"content":[{"type":"text","text":"Synthetic answer"}]}')
+            with patch.object(studio.urllib.request, 'urlopen', side_effect=fake_provider):
+                code, _, body = self.post({'provider': 'anthropic'}, path='/models')
+                self.assertEqual(code, 200); self.assertEqual(json.loads(body), {'models': ['claude-test'], 'partial': True})
+                code, _, body = self.post({'provider': 'anthropic', 'model': 'claude-test', 'role': 'r', 'task': 't'})
+                self.assertEqual(code, 200); self.assertEqual(json.loads(body)['output'], 'Synthetic answer')
+            self.assertEqual(self.post({'provider': 'anthropic'}, path='/credential/disconnect')[0], 200)
+            self.assertEqual(self.post({'provider': 'anthropic'}, path='/models')[0], 503)
+
+    def test_workspace_v3_connections_and_unknown_fields(self):
+        workspace = {'version': 3, 'org': 'Team', 'provider': 'anthropic', 'model': 'small', 'complex_model': 'large', 'learning': 'Be clear', 'task': 't', 'items': [{'id': 'a', 'name': 'A', 'instructions': 'i', 'skills': 's', 'depends': []}, {'id': 'b', 'name': 'B', 'instructions': 'i', 'skills': 's', 'depends': ['a']}]}
+        with tempfile.TemporaryDirectory() as root, patch.object(studio, 'WORKSPACE_DIR', Path(root) / 'studio'):
+            self.assertEqual(self.post(workspace, path='/workspace/save')[0], 200)
+            self.assertEqual(json.loads(self.post({}, path='/workspace/load')[2])['workspace'], workspace)
+            workspace['items'][1]['depends'] = ['missing']
+            self.assertEqual(self.post(workspace, path='/workspace/save')[0], 400)
 
     def test_provider_key_only_in_authorization_and_never_in_response(self):
         key = 'test-private-key'

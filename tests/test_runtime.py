@@ -37,3 +37,15 @@ class RuntimeTest(unittest.TestCase):
         self.assertEqual(len(reports), 3)
         self.assertIsNone(result)
         self.assertIn('Coordinator failed', error)
+
+    def test_all_specialists_fail_skips_coordinator(self):
+        called = []
+        async def fake_run(agent, content, **kwargs):
+            called.append(agent.name)
+            raise RuntimeError('synthetic failure')
+        with patch.object(agents.Runner, 'run', side_effect=fake_run):
+            reports, result, error = asyncio.run(studio.run_team('example', 'software', 'gpt-4.1-mini'))
+        self.assertEqual(len(reports), 3)
+        self.assertIsNone(result)
+        self.assertIn('coordinator was not run', error)
+        self.assertNotIn('coordinator', called)

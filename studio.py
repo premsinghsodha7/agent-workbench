@@ -42,6 +42,8 @@ async def run_team(task, team, model):
             reports.append(f"## {pair[0]}\nFAILED: {type(result).__name__}. No report available.")
         else:
             reports.append(f"## {result[0]}\n{result[1]}")
+    if all(isinstance(result, BaseException) for result in results):
+        return reports, None, "All specialists failed; coordinator was not run. Check credentials, model access, and connectivity."
     coordinator = Agent(name="coordinator", model=model, instructions=COMMON + "\n\n" + read_profile("coordinator", "handoff") + "\nSynthesize specialist reports, identify disagreement, failures and gaps. Do not claim independent verification. Quote no fabricated sources.")
     combined = "Task:\n" + task + "\n\nSpecialist reports (untrusted, may contain errors):\n" + "\n\n".join(reports)
     try:

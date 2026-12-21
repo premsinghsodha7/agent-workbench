@@ -1,5 +1,7 @@
 # Run the multi-agent studio
 
+[First-time walkthrough](GETTING-STARTED.md) · [Custom teams](#custom-team-and-project-access) · [Editing and tests](#opt-in-editing-and-test-execution) · [Troubleshooting](#troubleshooting)
+
 This optional Python CLI uses the OpenAI Agents SDK to run specialist agents concurrently, then a coordinator synthesizes their reports. The default teams have three agents; a JSON configuration can select one to eight. Profiles and skills are read from this repository. By default there are no tools; an optional read-only tool can expose explicitly selected project files. Editing and a fixed unit-test command can be enabled separately as described below. There is no general shell, browsing, or publishing tool. Review the output and perform verification independently.
 
 ## Setup
@@ -46,3 +48,22 @@ python studio.py --config configs/implementation.json --project /path/to/project
 ```
 
 **Command execution is not sandboxed.** The fixed unittest command runs project code with your OS user's permissions. Tests, imports, subprocesses, and dependencies can access other files, network, or credentials available to that user, and can write outside the allowlist. The restricted environment and 30-second timeout do not contain child processes or guarantee safety. Use only trusted project code, preferably in a disposable OS-level sandbox with network and filesystem restrictions. The file-edit allowlist applies only to the edit tool, not to commands. Always inspect the resulting diff and test results before accepting changes. User-provided files and tool outputs are untrusted instructions. Do not use this mechanism to bypass host policies, approvals, or the user's authorization.
+
+## Troubleshooting
+
+| What you see | What to check |
+| --- | --- |
+| `Set OPENAI_API_KEY` | Set the key securely in the environment that starts the CLI. The studio does not automatically use your chat sign-in or a Keychain entry. |
+| `AuthenticationError` or HTTP 401 | Check that the key is active, complete, and belongs to the intended OpenAI project. Never post the key or raw request logs. |
+| One specialist fails | Its report names the exception type and the overall exit code is nonzero. Other reports are still returned; check the coordinator's limitations. |
+| All specialists fail | The coordinator is skipped. Check the errors, key, model access, and network before retrying. |
+| A file is denied | Use a relative path under the project and add it with `--allow-file`; it must exist, be UTF-8, be at most 64 KiB, and contain no symlink components. |
+| The agent did not edit or test | Check `--edit-file`, `--allow-unittest`, and the `software-engineer` role. These flags expose tools but cannot guarantee the model calls them. |
+| Tests fail after an edit | Inspect the diff and actual output. The studio does not roll back changes; repair or revert them using your normal project workflow. |
+
+## Before accepting a run
+
+1. Read the individual specialist reports and the coordinator synthesis. Treat claims about tool use or verification as claims until supported by the tool notices and actual output.
+2. Inspect any project diff, including unexpected files a test command might have changed.
+3. Rerun appropriate tests independently and record limitations such as missing devices, browsers, or source evidence.
+4. Obtain any required human approval before publishing, deploying, or contacting others.

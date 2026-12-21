@@ -129,6 +129,7 @@ python3 scripts/learning_review.py analyze --file examples/learning-history.exam
 | [Agent setup](docs/AGENT-SETUP.md) | Install selected skills for supported agent hosts |
 | [Learning from work](docs/LEARNING.md) | Opt-in local retrospectives and suggestions |
 | [Community skill catalogs](docs/skill-ecosystem.md) | Search and use selected upstream skills |
+| [Skill examples](docs/skill-examples.md) | Ready-to-adapt prompts for technical and nontechnical work |
 | [Framework patterns](docs/framework-patterns.md) | Compare open-source approaches and Workbench limits |
 | [Plugins and integrations](docs/PLUGINS.md) | Evaluate host compatibility, permissions, and provenance |
 | [Versioning and releases](docs/RELEASING.md) · [Changelog](CHANGELOG.md) | Release checks, tags, and draft release process |

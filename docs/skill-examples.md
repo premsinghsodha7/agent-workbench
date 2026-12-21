@@ -1,0 +1,26 @@
+# Skill examples
+
+Pick the smallest set relevant to the task. Install selected first-party skills with the [setup guide](CODEX-WORKSPACE.md), or ask a host to read the linked files directly. A skill is guidance: it does not grant tools, start an agent, or authorize external actions.
+
+| Outcome | Skills | Example request |
+| --- | --- | --- |
+| Diagnose a slow screen | [performance-investigation](../skills/performance-investigation/SKILL.md), [verification](../skills/verification/SKILL.md) | “Measure the launch path on the available device, identify a bottleneck, implement a scoped fix, and compare correctness and timing.” |
+| Upgrade a library | [dependency-upgrade](../skills/dependency-upgrade/SKILL.md), [api-contract-review](../skills/api-contract-review/SKILL.md) | “Upgrade the HTTP client to the requested version; check migration notes, consumers, and relevant tests.” |
+| Respond to a service incident | [incident-response](../skills/incident-response/SKILL.md), [project-coordination](../skills/project-coordination/SKILL.md) | “Use the supplied logs to summarize impact, likely causes, safe containment options, and missing evidence.” |
+| Evaluate a product change | [experiment-design](../skills/experiment-design/SKILL.md), [decision-record](../skills/decision-record/SKILL.md) | “Design a test of the onboarding change and document the decision criteria, guardrails, and limitations.” |
+| Turn notes into a usable handoff | [meeting-synthesis](../skills/meeting-synthesis/SKILL.md), [knowledge-base-curation](../skills/knowledge-base-curation/SKILL.md) | “Summarize these notes, mark unknown owners, and suggest where the decisions belong in our existing handbook.” |
+
+
+## Across a software lifecycle
+
+| Stage | Skills | Example request |
+| --- | --- | --- |
+| Build the web experience | [frontend-delivery](../skills/frontend-delivery/SKILL.md), [design-system-delivery](../skills/design-system-delivery/SKILL.md) | “Implement the account settings screen using our components and verify mobile, desktop, and keyboard flows.” |
+| Build the service | [backend-delivery](../skills/backend-delivery/SKILL.md), [api-contract-review](../skills/api-contract-review/SKILL.md) | “Add the requested endpoint, preserve existing clients, and test success, authorization, and errors.” |
+| Evolve data safely | [database-migration](../skills/database-migration/SKILL.md), [data-pipeline-delivery](../skills/data-pipeline-delivery/SKILL.md) | “Plan a compatible schema change and verify the migration with representative test data.” |
+| Verify and secure | [software-test-strategy](../skills/software-test-strategy/SKILL.md), [web-security-review](../skills/web-security-review/SKILL.md) | “Review this change's risks and add focused regression checks for the affected trust boundary.” |
+| Ship and operate | [pipeline-delivery](../skills/pipeline-delivery/SKILL.md), [infrastructure-change](../skills/infrastructure-change/SKILL.md), [production-readiness](../skills/production-readiness/SKILL.md) | “Prepare a reviewable deployment plan with checks, operational signals, and a recovery plan.” |
+
+The [mobile-delivery](../skills/mobile-delivery/SKILL.md) skill complements these workflows when the product includes a mobile client. Select only relevant skills for your project and host.
+
+Example prompts request work within the host's existing permissions. Inspect changes and actual verification results before making consequential decisions.

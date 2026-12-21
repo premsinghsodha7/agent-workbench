@@ -131,15 +131,17 @@ async function workspaceRequest(action, data = {}) {
 }
 $('connect').onclick = async () => {
   if ($('provider').value === 'bedrock') { $('credential-status').textContent = 'Bedrock uses the local AWS credential chain. Do not enter AWS keys here.'; $('api-key').value = ''; return; }
+  const provider = $('provider').value;
   const key = $('api-key').value;
   if (!key) { $('credential-status').textContent = 'Enter a key first.'; return; }
+  $('api-key').value = '';
   try {
-    const response = await fetch(endpoint('/credential/connect'), {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Session': token}, body: JSON.stringify({key, provider: $('provider').value})});
+    const response = await fetch(endpoint('/credential/connect'), {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Session': token}, body: JSON.stringify({key, provider})});
     if (!response.ok) throw Error('Key could not be connected.');
+    if (provider !== $('provider').value) return;
     $('credential-status').textContent = 'Session key connected. Fetching available models; endpoint access is not yet verified.';
     $('discover').click();
   } catch (error) { $('credential-status').textContent = error.message; }
-  finally { $('api-key').value = ''; }
 };
 $('disconnect').onclick = async () => {
   $('api-key').value = '';

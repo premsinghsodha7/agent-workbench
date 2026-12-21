@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check required workbench files and relative Markdown links."""
 from pathlib import Path
+from urllib.parse import unquote
 import re
 import sys
 
@@ -15,8 +16,8 @@ for path in root.rglob("*.md"):
     if path.name == "SKILL.md" and not re.match(r"^---\nname: .+\ndescription: .+\n---\n", content):
         errors.append(f"Invalid skill frontmatter: {path.relative_to(root)}")
     for target in re.findall(r"(?<!!)\[[^]]+\]\(([^)]+)\)", content):
-        target = target.split("#", 1)[0]
-        if target and not re.match(r"(?:[a-z]+:|/)", target) and not (path.parent / target).exists():
+        target = target.split("#", 1)[0].split("?", 1)[0]
+        if target and not re.match(r"(?:[a-z]+:|/)", target) and not (path.parent / unquote(target)).exists():
             errors.append(f"Broken link in {path.relative_to(root)}: {target}")
 if errors:
     print("\n".join(errors))

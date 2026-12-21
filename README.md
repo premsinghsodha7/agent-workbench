@@ -1,29 +1,52 @@
+<div align="center">
+
+<img src="docs/assets/workbench-cover.png" alt="Luminous shapes connected around a central workbench, representing a team of agents" width="100%">
+
 # Agent Workbench
 
-**Build a team of agents around the work you actually need done.** Agent Workbench combines reusable roles, skills, examples, and an optional Python runtime for software delivery, research, writing, and operations.
+**A practical place to build your team of AI agents.**
 
-[Read the visual field guide](docs/STUDIO-GUIDE.md) · [Explore roles](roles/README.md) · [Browse skills](skills/README.md) · [Run the studio](docs/runtime.md) · [See examples](examples/)
+Turn an outcome into a coordinated workflow with reusable roles, skills, and an optional multi-agent runtime.
+
+[Get started](docs/GETTING-STARTED.md) · [How it works](#how-it-works) · [Build a team](#build-your-team) · [Full guide](docs/STUDIO-GUIDE.md) · [Contribute](CONTRIBUTING.md)
+
+[![CI](https://github.com/premsinghsodha7/agent-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/premsinghsodha7/agent-workbench/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/first--party-MIT-49b5a4)](LICENSE)
+
+</div>
+
+---
+
+## From an idea to a team
+
+You have a task: ship a feature, research a decision, draft a plan, or improve a process. Agent Workbench helps you give that work structure: choose the right responsibilities, provide useful context, define permissions, and review the result.
 
 ```mermaid
 flowchart LR
-    A[Your goal] --> B[Choose roles and skills]
-    B --> C[Set tools and permissions]
-    C --> D[Agents work and report]
-    D --> E[Review evidence and results]
-    E --> F[Accept or improve]
+    A[Your goal] --> B[Roles + skills]
+    B --> C[Work within permissions]
+    C --> D[Evidence + review]
+    D --> E[Your decision]
 ```
 
-## Pick your starting point
+**Use the playbooks with an agent you already have**, or run the optional Python studio to coordinate a model-backed team. Roles and skills are instructions, not running agents or security controls; your host supplies the actual tools and permissions.
 
-| I want to… | Start here |
-| --- | --- |
-| Understand the system and create a team | [Visual field guide](docs/STUDIO-GUIDE.md) |
-| Use Codex, Claude Code, Gemini, Antigravity, or chat | [Agent compatibility guide](docs/STUDIO-GUIDE.md#5-use-the-workbench-with-your-agent) |
-| Run a model-backed team from Python | [Runtime guide](docs/runtime.md) |
-| Use an existing task recipe | [Software](examples/android-feature.md) · [Research](examples/research-report.md) · [Operations](examples/operations-process.md) · [Learning](examples/learning-plan.md) |
-| Customize responsibilities and workflows | [Roles](roles/README.md) · [Skills](skills/README.md) · [Templates](templates/) |
+## Your first two minutes
 
-## Try it in a minute
+### Already using Codex, Claude Code, Gemini, Antigravity, or a chat assistant?
+
+Open this repository in your agent, or provide the relevant files as context. Try:
+
+```text
+Read AGENTS.md, roles/coordinator.md, roles/researcher.md,
+and skills/source-research/SKILL.md.
+
+Help me plan research for an offline-first notes app. Identify decision
+criteria, open questions, and sources to check. Separate facts from assumptions.
+```
+
+Your agent needs actual file access or the files pasted into chat. Skill discovery and tool access vary by host. [See host guidance →](docs/STUDIO-GUIDE.md#5-use-the-workbench-with-your-agent)
+
+### Want to see the Python team?
 
 ```sh
 git clone https://github.com/premsinghsodha7/agent-workbench.git
@@ -31,35 +54,48 @@ cd agent-workbench
 python3 studio.py --dry-run --team software "Plan an offline notes search"
 ```
 
-The dry run uses local files only. It displays the team; it does not run agents or require an API key. To run a model-backed team, follow the [runtime setup](docs/runtime.md). The Python runtime currently uses the OpenAI Agents SDK and requires an OpenAI API key, network, and model access. Usage may incur charges.
+You’ll see the selected specialists and coordinator. The dry run uses local files only; it **does not call a model**. [Go from preview to a real run →](docs/GETTING-STARTED.md#path-b-run-the-python-studio)
 
-## How it fits together
+## Build your team
 
-- **Roles** define responsibilities; **skills** describe methods; **tools** provide actions the host actually allows.
-- Use the files as context with an existing agent, or run the optional studio to coordinate model-backed specialists and a coordinator.
-- Choose a built-in team or customize one with JSON. Optional project reads, text edits, and Python unittest execution require explicit flags.
-- Inspect the results, sources, diffs, and actual test output. Agents can be wrong; roles and instructions alone do not enforce permissions.
+| You want to… | Start with | What you get |
+| --- | --- | --- |
+| Build software | [Android feature](examples/android-feature.md) | Product, engineering, quality, and accessibility perspectives |
+| Make a decision | [Research brief](examples/research-report.md) | A sourced comparison and explicit unknowns |
+| Design a repeatable process | [Operations process](examples/operations-process.md) | Steps, owners, handoffs, and exception handling |
+| Learn something new | [Learning plan](examples/learning-plan.md) | Sequenced study, practice, and assessment |
+| Assemble a custom team | [Role catalog](roles/README.md) + [skills](skills/README.md) | Responsibilities and methods matched to your task |
 
-> **Project tests are not sandboxed.** If enabled, test code runs with your operating-system user's permissions and can access files or the network outside the edit allowlist. Use trusted code and suitable isolation. Read the [runtime guide](docs/runtime.md) before enabling project tools.
+Start small. One agent can perform several roles; use parallel specialists when their work is independent and the host supports it. The [field guide](docs/STUDIO-GUIDE.md#3-design-your-organization) shows how to define the goal, ownership, evidence, and approval points.
 
-## Repository map
+## The optional studio runtime
 
-| Path | What's inside |
+```mermaid
+flowchart LR
+    A[Task + team] --> B[Specialists]
+    B --> C[Coordinator]
+    C --> D[Reports + your review]
+```
+
+The Python studio uses the **OpenAI Agents SDK**. A live run requires an OpenAI API key, model access, and network; usage can incur charges. Built-in teams cover software, research, and operations, and a JSON configuration can select one to eight specialists. By default, they have no project tools.
+
+You can explicitly enable reads, narrow text edits, and a fixed Python unittest command. **That test command is not sandboxed:** project code can act with your OS user’s permissions, outside the edit allowlist. Use trusted code and proper isolation. Selected content may be sent to the model provider. [Read the runtime guide before enabling tools →](docs/runtime.md)
+
+The portable playbooks can also be used with other agent hosts and models. This does **not** mean the Python runtime is configured or tested with every provider. [Compare supported paths →](docs/STUDIO-GUIDE.md#5-use-the-workbench-with-your-agent)
+
+## Find your way around
+
+| Explore | Purpose |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | Core working instructions |
-| [docs/](docs/) | Visual guide, runtime, architecture, and teamwork |
-| [roles/](roles/README.md) | Reusable specialist profiles |
-| [skills/](skills/README.md) | Focused workflows and methods |
-| [configs/](configs/) | Example studio teams |
-| [examples/](examples/) | Technical and nontechnical task recipes |
-| [templates/](templates/) | Briefs, plans, decisions, and handoffs |
-| [vendor/](vendor/) | Selected upstream skills and their licenses |
-| [THIRD_PARTY.md](THIRD_PARTY.md) | Upstream provenance and license information |
+| [Getting started](docs/GETTING-STARTED.md) | A step-by-step path from preview to a real run |
+| [Visual field guide](docs/STUDIO-GUIDE.md) | Architecture, team design, platform guidance, and examples |
+| [Roles](roles/README.md) · [Skills](skills/README.md) | Reusable responsibilities and workflows |
+| [Templates](templates/) · [Examples](examples/) | Task briefs, plans, handoffs, and recipes |
+| [Runtime guide](docs/runtime.md) | Setup, configuration, tools, and limitations |
+| [Upstream and licenses](THIRD_PARTY.md) | Provenance of bundled components |
 
-The portable instructions can be used with different agents by explicitly providing the files. Native discovery, model availability, tool access, and delegation vary by product; no provider integration is implied by a role file. Vendored skills are not automatically installed or loaded by the Python runtime.
+## Contribute
 
-Run `python3 scripts/check.py` and `python3 -m unittest discover -s tests` for offline checks. Tests requiring the optional SDK may be skipped if it is not installed.
+Found a confusing step or have a useful workflow? [Contributions are welcome](CONTRIBUTING.md). Bug and feature templates help you share a focused report. CI checks the documentation and tests the studio on Linux and macOS; pull requests need the required Verifier check and code-owner review.
 
-## Contributing and licensing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for validation and reporting guidance. First-party work is available under the [MIT License](LICENSE). Vendored components retain their own licenses, listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+First-party work is [MIT licensed](LICENSE). Vendored components retain their own licenses; see [THIRD_PARTY.md](THIRD_PARTY.md).

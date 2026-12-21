@@ -2,6 +2,8 @@
 
 A practical guide to assembling an agent team, giving it useful context, and reviewing its work. You can use the workbench with an existing coding agent, with a chat assistant, or with the optional Python studio runtime.
 
+**New here?** Follow the [step-by-step getting-started guide](GETTING-STARTED.md) for a copyable first run.
+
 **Start here:** [Choose your path](#1-choose-your-path) · [Understand the building blocks](#2-understand-the-building-blocks) · [Design a team](#3-design-your-organization) · [Run a team](#4-run-the-python-studio) · [Use another agent](#5-use-the-workbench-with-your-agent) · [Worked examples](#6-worked-examples) · [Review and improve](#7-review-and-improve)
 
 ## 1. Choose your path

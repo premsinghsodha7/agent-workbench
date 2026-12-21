@@ -8,7 +8,7 @@
 
 Turn an outcome into a coordinated workflow with reusable roles, skills, and an optional multi-agent runtime.
 
-[Get started](docs/GETTING-STARTED.md) · [How it works](#from-an-idea-to-a-team) · [Build a team](#build-your-team) · [Full guide](docs/STUDIO-GUIDE.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Visual website](https://premsinghsodha7.github.io/agent-workbench/) · [Get started](docs/GETTING-STARTED.md) · [How it works](#from-an-idea-to-a-team) · [Build a team](#build-your-team) · [Full guide](docs/STUDIO-GUIDE.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 [![CI](https://github.com/premsinghsodha7/agent-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/premsinghsodha7/agent-workbench/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/first--party-MIT-49b5a4)](LICENSE)
 
@@ -29,6 +29,10 @@ flowchart LR
 ```
 
 **Use the playbooks with an agent you already have**, or run the optional Python studio to coordinate a model-backed team. Roles and skills are instructions, not running agents or security controls; your host supplies the actual tools and permissions.
+
+## Explore the visual guide
+
+Visit the [Agent Workbench website](https://premsinghsodha7.github.io/agent-workbench/) for an interactive workflow, step-by-step setup, a worked example, and guidance on reviewing results.
 
 ## Choose your starting point
 

@@ -34,7 +34,7 @@ flowchart LR
 
 ### Already using Codex, Claude Code, Gemini, Antigravity, or a chat assistant?
 
-Open this repository in your agent, or provide the relevant files as context. Try:
+Open this repository in your agent, or provide the relevant files as context. For project-scoped Codex discovery, use the [Codex workspace guide](docs/CODEX-WORKSPACE.md). Try:
 
 ```text
 Read AGENTS.md, roles/coordinator.md, roles/researcher.md,

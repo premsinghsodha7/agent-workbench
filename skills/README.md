@@ -11,7 +11,7 @@ Read a skill when its trigger matches the task. These playbooks are deliberately
 | [review](review/SKILL.md) | Looking for defects, regressions, and missing evidence |
 | [handoff](handoff/SKILL.md) | Work needs a durable summary or transfer |
 
-Copy or link skills into the discovery location supported by your agent, following its documentation. Otherwise ask the agent to read a specific file. No automatic invocation is promised.
+For Codex project-scoped installation, see the [Codex workspace guide](../docs/CODEX-WORKSPACE.md). For other hosts, copy or link skills into the discovery location supported by your agent, following its documentation. Otherwise ask the agent to read a specific file. No automatic invocation is promised.
 
 ## Specialist skills
 
@@ -37,3 +37,4 @@ See [community skill sources](../docs/skill-ecosystem.md) for bundled examples f
 - [Task decomposition](task-decomposition/SKILL.md): Map dependencies, ownership, and checks.
 - [Solution assessment](solution-assessment/SKILL.md): Compare an actual result to acceptance criteria.
 - [Improvement planning](improvement-planning/SKILL.md): Prioritize and verify improvements.
+- [Team orchestration](team-orchestration/SKILL.md): Coordinate scoped work and integrate evidence with optional delegation.

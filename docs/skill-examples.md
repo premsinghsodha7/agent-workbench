@@ -31,3 +31,10 @@ Example prompts request work within the host's existing permissions. Inspect cha
 - **Integrate a provider:** “Use [third-party-integration](../skills/third-party-integration/SKILL.md) and [event-driven-delivery](../skills/event-driven-delivery/SKILL.md) to build a testable webhook consumer; do not call the live provider.”
 - **Operate a service:** “Use [reliability-objectives](../skills/reliability-objectives/SKILL.md) and [deployment-recovery](../skills/deployment-recovery/SKILL.md) to propose indicators and a recovery plan from our existing telemetry.”
 - **Maintain the codebase:** “Use [software-maintenance](../skills/software-maintenance/SKILL.md) and [developer-experience](../skills/developer-experience/SKILL.md) to simplify the onboarding workflow and verify the change.”
+
+## Quality and operations examples
+
+- “Use [requirements-traceability](../skills/requirements-traceability/SKILL.md) to map the requested changes to checks, and [customer-feedback-synthesis](../skills/customer-feedback-synthesis/SKILL.md) to identify unresolved user needs.”
+- “Use [localization-delivery](../skills/localization-delivery/SKILL.md) and [compatibility-assessment](../skills/compatibility-assessment/SKILL.md) to assess the existing checkout flow across supported locales and devices.”
+- “Use [supply-chain-review](../skills/supply-chain-review/SKILL.md) and [feature-flag-lifecycle](../skills/feature-flag-lifecycle/SKILL.md) to review this rollout without enabling it.”
+- “Use [capacity-planning](../skills/capacity-planning/SKILL.md) and [disaster-recovery-planning](../skills/disaster-recovery-planning/SKILL.md) to prepare a testable operations plan using our actual traffic data.”

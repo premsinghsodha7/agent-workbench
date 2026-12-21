@@ -40,6 +40,6 @@ Explore established frameworks and skills in the [upstream ecosystem guide](docs
 
 ## Run a team with the SDK
 
-The optional [studio runtime](docs/runtime.md) runs three specialists in parallel and a coordinator using the OpenAI Agents SDK. Start with `python3 studio.py --dry-run --team software "Plan a notes search feature"`, then follow the setup guide for a live API run. The runtime is text-only and has no access to your files or the web.
+The optional [studio runtime](docs/runtime.md) runs three specialists in parallel and a coordinator using the OpenAI Agents SDK. Start with `python3 studio.py --dry-run --team software "Plan a notes search feature"`, then follow the setup guide for a live API run. By default the runtime has no file or web access; opt in to a read-only tool for explicitly selected files with `--project` and `--allow-file`.
 
 Three upstream Apache-licensed skills are included under [vendor/anthropic-skills](vendor/anthropic-skills/). See [third-party provenance](THIRD_PARTY.md) for versions and license details.

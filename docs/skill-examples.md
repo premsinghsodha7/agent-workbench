@@ -24,3 +24,10 @@ Pick the smallest set relevant to the task. Install selected first-party skills 
 The [mobile-delivery](../skills/mobile-delivery/SKILL.md) skill complements these workflows when the product includes a mobile client. Select only relevant skills for your project and host.
 
 Example prompts request work within the host's existing permissions. Inspect changes and actual verification results before making consequential decisions.
+
+## More lifecycle scenarios
+
+- **Plan security early:** “Use [threat-modeling](../skills/threat-modeling/SKILL.md) and [privacy-impact-review](../skills/privacy-impact-review/SKILL.md) to map the proposed account flow and prioritize verifiable controls.”
+- **Integrate a provider:** “Use [third-party-integration](../skills/third-party-integration/SKILL.md) and [event-driven-delivery](../skills/event-driven-delivery/SKILL.md) to build a testable webhook consumer; do not call the live provider.”
+- **Operate a service:** “Use [reliability-objectives](../skills/reliability-objectives/SKILL.md) and [deployment-recovery](../skills/deployment-recovery/SKILL.md) to propose indicators and a recovery plan from our existing telemetry.”
+- **Maintain the codebase:** “Use [software-maintenance](../skills/software-maintenance/SKILL.md) and [developer-experience](../skills/developer-experience/SKILL.md) to simplify the onboarding workflow and verify the change.”

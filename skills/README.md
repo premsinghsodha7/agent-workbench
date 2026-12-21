@@ -87,3 +87,14 @@ See [skill examples](../docs/skill-examples.md) for practical prompts and combin
 - [event-driven-delivery](event-driven-delivery/SKILL.md): Design or implement an event-driven workflow with clear delivery and recovery semantics.
 - [privacy-impact-review](privacy-impact-review/SKILL.md): Assess privacy impact of a proposed data flow and suggest practical safeguards.
 - [developer-experience](developer-experience/SKILL.md): Improve a contributor setup or development workflow using reproducible evidence.
+
+## Product quality and operations
+
+- [localization-delivery](localization-delivery/SKILL.md): Prepare or verify a product change for translation, locale formatting, and international users.
+- [compatibility-assessment](compatibility-assessment/SKILL.md): Assess whether a software change remains compatible with supported clients, platforms, and stored data.
+- [supply-chain-review](supply-chain-review/SKILL.md): Review software dependencies and build inputs for provenance, licensing, and defensive supply-chain risks.
+- [feature-flag-lifecycle](feature-flag-lifecycle/SKILL.md): Design or review a feature flag from introduction through safe removal.
+- [capacity-planning](capacity-planning/SKILL.md): Estimate and validate service capacity against an explicit workload and resource budget.
+- [disaster-recovery-planning](disaster-recovery-planning/SKILL.md): Prepare and verify a recovery plan for a service or data store after a major failure.
+- [requirements-traceability](requirements-traceability/SKILL.md): Connect requirements to implementation and verification evidence for a scoped change.
+- [customer-feedback-synthesis](customer-feedback-synthesis/SKILL.md): Synthesize supplied user feedback into evidence-backed product themes and decisions.

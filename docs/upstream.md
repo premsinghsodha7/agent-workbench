@@ -11,7 +11,7 @@ These established repositories are starting points for capabilities beyond this 
 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | Agent application framework | Evaluate its current docs and maturity against deployment requirements. |
 | [Microsoft AutoGen](https://github.com/microsoft/autogen) | Research and multi-agent patterns | Review project status and migration guidance before starting a new integration. |
 
-This workbench's role and workflow files are original, lightweight guidance. Three Anthropic skills are vendored; the optional SDK runtime is configured separately. See [third-party provenance](../THIRD_PARTY.md) and the [runtime guide](runtime.md). A role profile does not create an agent, and a team recipe does not start parallel processes. Choose an actual runtime separately if you need automated orchestration.
+This workbench's role and workflow files are original, lightweight guidance. Selected third-party skills are vendored; the optional SDK runtime is configured separately. See [community skill sources](skill-ecosystem.md), [third-party provenance](../THIRD_PARTY.md) and the [runtime guide](runtime.md). A role profile does not create an agent, and a team recipe does not start parallel processes. Choose an actual runtime separately if you need automated orchestration.
 
 ## Architecture references
 

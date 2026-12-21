@@ -27,3 +27,7 @@ Copy or link skills into the discovery location supported by your agent, followi
 - [process-design](process-design/SKILL.md): Design a repeatable operational process.
 - [learning-design](learning-design/SKILL.md): Design an actionable learning experience.
 - [facilitation](facilitation/SKILL.md): Prepare a structured discussion and capture decisions.
+
+## Community skills
+
+See [community skill sources](../docs/skill-ecosystem.md) for bundled examples from Matt Pocock's skills, Superpowers, and Agentic Awesome Skills, plus an offline searchable index of their full upstream catalogs. Three selected skill texts can be used by the Python studio via an explicit team configuration; none are auto-installed.

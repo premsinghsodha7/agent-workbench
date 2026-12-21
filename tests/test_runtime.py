@@ -76,3 +76,17 @@ class RuntimeTest(unittest.TestCase):
         with patch.object(agents.Runner, 'run', side_effect=fake_run):
             asyncio.run(studio.run_team('example', 'software', 'gpt-4.1-mini', members, FakeProject()))
         self.assertEqual(order, ['software-engineer', 'quality-engineer', 'coordinator'])
+
+    def test_registered_community_skills_reach_specialists(self):
+        seen = {}
+        async def fake_run(agent, content, **kwargs):
+            seen[agent.name] = agent.instructions
+            return SimpleNamespace(final_output='done')
+        members = studio.load_team('configs/community-review.json', 'software')
+        with patch.object(agents.Runner, 'run', side_effect=fake_run):
+            reports, result, error = asyncio.run(studio.run_team('example', 'software', 'gpt-4.1-mini', members))
+        self.assertIsNone(error)
+        self.assertIn('Diagnosing Bugs', seen['software-engineer'])
+        self.assertIn('Verification Before Completion', seen['quality-engineer'])
+        self.assertIn('Architecture Decision Records', seen['software-architect'])
+        self.assertEqual(len(reports), 3)

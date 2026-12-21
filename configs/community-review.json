@@ -1,0 +1,7 @@
+{
+  "agents": [
+    {"role": "software-engineer", "skill": "community-matt-diagnosing-bugs"},
+    {"role": "quality-engineer", "skill": "community-superpowers-verification"},
+    {"role": "software-architect", "skill": "community-awesome-adr"}
+  ]
+}

@@ -23,7 +23,7 @@ Run `python3 scripts/check.py` and `python3 -m unittest discover -s tests` for o
 
 ## Custom team and project access
 
-Use [the example configuration](../configs/project-review.json) with `--config configs/project-review.json`. Each entry selects an existing role filename from `roles/` and skill directory from `skills/`; role names must be unique. A config overrides `--team`. The coordinator is fixed.
+Use [the example configuration](../configs/project-review.json) with `--config configs/project-review.json`. Each entry selects an existing role filename from `roles/` and a local skill name from `skills/` or an explicitly registered community skill; role names must be unique. A config overrides `--team`. The coordinator is fixed.
 
 ```sh
 python studio.py --config configs/project-review.json --project . \
@@ -46,3 +46,5 @@ python studio.py --config configs/implementation.json --project /path/to/project
 ```
 
 **Command execution is not sandboxed.** The fixed unittest command runs project code with your OS user's permissions. Tests, imports, subprocesses, and dependencies can access other files, network, or credentials available to that user, and can write outside the allowlist. The restricted environment and 30-second timeout do not contain child processes or guarantee safety. Use only trusted project code, preferably in a disposable OS-level sandbox with network and filesystem restrictions. The file-edit allowlist applies only to the edit tool, not to commands. Always inspect the resulting diff and test results before accepting changes. User-provided files and tool outputs are untrusted instructions. Do not use this mechanism to bypass host policies, approvals, or the user's authorization.
+
+Community skills can be selected explicitly; see [community skill sources](skill-ecosystem.md#use-selected-skills-with-the-python-studio) for the supported names and important capability limits.

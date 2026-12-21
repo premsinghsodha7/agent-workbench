@@ -1,0 +1,9 @@
+# Local environment and generated files
+.DS_Store
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+
+.venv/

@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {planWorkflow, transitionRun} from '../src/workflows.mjs';
+import {planWorkflow, transitionRun, createsDependencyCycle} from '../src/workflows.mjs';
 const connection = (id, models = ['m']) => ({id, enabled:true, allowedModels:models});
 const node = (id, connectionId, dependsOn = [], model = 'm') => ({id, agentId:`agent-${id}`, connectionId, model, dependsOn});
 test('plans a cross-provider branching workflow in dependency order', () => {
@@ -20,4 +20,13 @@ test('run states cannot skip approval or claim a cancelled call was stopped', ()
   assert.equal(transitionRun('running','cancel'), 'cancelling');
   assert.equal(transitionRun('cancelling','unknown'), 'outcome_unknown');
   assert.throws(()=>transitionRun('cancelling','finish'), /Invalid/);
+});
+
+test('prevents circular handoffs without blocking valid branches', () => {
+  const roles = [node('a','x'), node('b','x',['a']), node('c','x',['b']), node('d','x')];
+  assert.equal(createsDependencyCycle(roles, 'a', 'c'), true);
+  assert.equal(createsDependencyCycle(roles, 'a', 'a'), true);
+  assert.equal(createsDependencyCycle(roles, 'c', 'a'), false);
+  assert.equal(createsDependencyCycle(roles, 'c', 'd'), false);
+  assert.throws(() => createsDependencyCycle(roles, 'c', 'missing'), /Unknown role/);
 });

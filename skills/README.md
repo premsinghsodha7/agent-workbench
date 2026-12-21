@@ -76,3 +76,14 @@ See [skill examples](../docs/skill-examples.md) for practical prompts and combin
 - [production-readiness](production-readiness/SKILL.md): Assess operational readiness of a service or feature before an authorized release.
 - [data-pipeline-delivery](data-pipeline-delivery/SKILL.md): Design or change a data pipeline with clear data contracts, quality checks, and recovery.
 - [design-system-delivery](design-system-delivery/SKILL.md): Create or refine reusable interface components while maintaining accessibility and design consistency.
+
+## Reliability, integration, and maintenance
+
+- [threat-modeling](threat-modeling/SKILL.md): Model threats for a system or change and prioritize evidence-based defensive mitigations.
+- [third-party-integration](third-party-integration/SKILL.md): Implement or review an external service integration with clear contracts and failure handling.
+- [reliability-objectives](reliability-objectives/SKILL.md): Define or review service-level indicators and objectives for a user-facing service.
+- [deployment-recovery](deployment-recovery/SKILL.md): Prepare a deployment recovery plan that accounts for application and data compatibility.
+- [software-maintenance](software-maintenance/SKILL.md): Refactor or remove software safely while preserving externally observable behavior.
+- [event-driven-delivery](event-driven-delivery/SKILL.md): Design or implement an event-driven workflow with clear delivery and recovery semantics.
+- [privacy-impact-review](privacy-impact-review/SKILL.md): Assess privacy impact of a proposed data flow and suggest practical safeguards.
+- [developer-experience](developer-experience/SKILL.md): Improve a contributor setup or development workflow using reproducible evidence.

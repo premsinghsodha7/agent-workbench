@@ -34,7 +34,7 @@ flowchart LR
 
 ### Already using Codex, Claude Code, Gemini, Antigravity, or a chat assistant?
 
-Open this repository in your agent, or provide the relevant files as context. Try:
+Open this repository in your agent, or provide the relevant files as context. For project-scoped Codex discovery, use the [Codex workspace guide](docs/CODEX-WORKSPACE.md). Try:
 
 ```text
 Read AGENTS.md, roles/coordinator.md, roles/researcher.md,
@@ -92,6 +92,8 @@ The portable playbooks can also be used with other agent hosts and models. This 
 | [Roles](roles/README.md) · [Skills](skills/README.md) | Reusable responsibilities and workflows |
 | [Templates](templates/) · [Examples](examples/) | Task briefs, plans, handoffs, and recipes |
 | [Runtime guide](docs/runtime.md) | Setup, configuration, tools, and limitations |
+| [Community skill catalogs](docs/skill-ecosystem.md) | Search and use selected upstream skills |
+| [Assurance guide](docs/assurance.md) | Task splitting, independent checks, review, and security limits |
 | [Upstream and licenses](THIRD_PARTY.md) | Provenance of bundled components |
 
 ## Contribute

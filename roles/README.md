@@ -18,3 +18,9 @@ Roles are reusable instruction profiles, not running agents. Select the smallest
 | [project-manager](project-manager.md) | Coordinate milestones, dependencies, risks and ownership. |
 | [operations-specialist](operations-specialist.md) | Design practical repeatable operational processes. |
 | [learning-coach](learning-coach.md) | Create learning paths and exercises matched to the learner. |
+
+## Assurance and planning
+
+- [Task splitter](task-splitter.md): Break work into scoped, checkable tasks.
+- [Solution reviewer](solution-reviewer.md): Assess a result against evidence and acceptance criteria.
+- [Improvement advisor](improvement-advisor.md): Prioritize evidence-based next steps.

@@ -14,6 +14,8 @@ flowchart LR
 
 ## Path A: Use your existing agent
 
+For a project-scoped Codex setup, follow the [Codex workspace guide](CODEX-WORKSPACE.md).
+
 Open Agent Workbench in an assistant that can read local files. If your assistant cannot access this repository, paste or attach the relevant files instead. Start with this prompt:
 
 ```text

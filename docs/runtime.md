@@ -25,7 +25,7 @@ Run `python3 scripts/check.py` and `python3 -m unittest discover -s tests` for o
 
 ## Custom team and project access
 
-Use [the example configuration](../configs/project-review.json) with `--config configs/project-review.json`. Each entry selects an existing role filename from `roles/` and skill directory from `skills/`; role names must be unique. A config overrides `--team`. The coordinator is fixed.
+Use [the example configuration](../configs/project-review.json) with `--config configs/project-review.json`. Each entry selects an existing role filename from `roles/` and a local skill name from `skills/` or an explicitly registered community skill; role names must be unique. A config overrides `--team`. The coordinator is fixed.
 
 ```sh
 python studio.py --config configs/project-review.json --project . \
@@ -47,7 +47,9 @@ python studio.py --config configs/implementation.json --project /path/to/project
   "Implement the requested change and run the enabled tests."
 ```
 
-**Command execution is not sandboxed.** The fixed unittest command runs project code with your OS user's permissions. Tests, imports, subprocesses, and dependencies can access other files, network, or credentials available to that user, and can write outside the allowlist. The restricted environment and 30-second timeout do not contain child processes or guarantee safety. Use only trusted project code, preferably in a disposable OS-level sandbox with network and filesystem restrictions. The file-edit allowlist applies only to the edit tool, not to commands. Always inspect the resulting diff and test results before accepting changes. User-provided files and tool outputs are untrusted instructions. Do not use this mechanism to bypass host policies, approvals, or the user's authorization.
+**Command execution is not sandboxed.** The fixed unittest command runs project code with your OS user's permissions. Tests, imports, subprocesses, and dependencies can access other files, network, or credentials available to that user, and can write outside the allowlist. The restricted environment is not a sandbox. On timeout or excessive output the runner attempts to kill the process group, but descendants can escape that group; this does not guarantee containment. Use only trusted project code, preferably in a disposable OS-level sandbox with network and filesystem restrictions. The file-edit allowlist applies only to the edit tool, not to commands. Always inspect the resulting diff and test results before accepting changes. User-provided files and tool outputs are untrusted instructions. Do not use this mechanism to bypass host policies, approvals, or the user's authorization.
+
+Community skills can be selected explicitly; see [community skill sources](skill-ecosystem.md#use-selected-skills-with-the-python-studio) for the supported names and important capability limits.
 
 ## Troubleshooting
 
@@ -67,3 +69,7 @@ python studio.py --config configs/implementation.json --project /path/to/project
 2. Inspect any project diff, including unexpected files a test command might have changed.
 3. Rerun appropriate tests independently and record limitations such as missing devices, browsers, or source evidence.
 4. Obtain any required human approval before publishing, deploying, or contacting others.
+
+## Independent unittest gate
+
+Add `--require-unittest-pass` together with `--allow-unittest` to rerun the fixed unittest command after successful agent stages. The gate requires exit code zero and a standard summary with at least one test; otherwise the CLI exits nonzero regardless of the agent's claim. It is skipped if an agent stage already failed. Test output is capped and the process group is terminated on timeout or excessive output, but the command remains unsandboxed. See [the assurance guide](assurance.md#independently-gate-python-tests) for an example and limitations.

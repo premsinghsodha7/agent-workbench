@@ -4,9 +4,14 @@ import os
 import sys
 import stat
 import subprocess
+import select
+import signal
+import time
 import secrets
 
 MAX_BYTES = 64 * 1024
+MAX_COMMAND_OUTPUT = 256 * 1024
+COMMAND_TIMEOUT = 30
 
 class ProjectFiles:
     def __init__(self, root, paths, edit_paths=(), allow_unittest=False):
@@ -117,14 +122,48 @@ class ProjectFiles:
             return 'Access denied: unittest command is not enabled.'
         # This is not a sandbox: test code can perform any action available to the OS user.
         env = {'PATH': os.defpath, 'PYTHONDONTWRITEBYTECODE': '1'}
+        proc = None
+        finished = False
         try:
-            result = subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests'], cwd=self.root,
-                                    env=env, capture_output=True, timeout=30, text=True, errors='replace')
-            return f'exit_code={result.returncode}\n' + (result.stdout + result.stderr)[-16000:]
-        except subprocess.TimeoutExpired:
-            return 'Command timed out after 30 seconds.'
+            proc = subprocess.Popen([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests'], cwd=self.root,
+                                    env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+            deadline = time.monotonic() + COMMAND_TIMEOUT
+            output = bytearray()
+            while True:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    return 'Command timed out after 30 seconds.'
+                readable, _, _ = select.select([proc.stdout], [], [], min(remaining, 0.2))
+                if not readable:
+                    continue
+                chunk = os.read(proc.stdout.fileno(), 8192)
+                if not chunk:
+                    break
+                output.extend(chunk)
+                if len(output) > MAX_COMMAND_OUTPUT:
+                    return 'Command stopped: output exceeded 256 KiB.'
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                return 'Command timed out after 30 seconds.'
+            try:
+                return_code = proc.wait(timeout=remaining)
+            except subprocess.TimeoutExpired:
+                return 'Command timed out after 30 seconds.'
+            finished = True
+            return f'exit_code={return_code}\n' + bytes(output[-16000:]).decode('utf-8', errors='replace')
         except OSError:
             return 'Command could not be started.'
+        finally:
+            if proc is not None:
+                if not finished:
+                    try:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                if proc.poll() is None:
+                    proc.wait()
+                if proc.stdout is not None:
+                    proc.stdout.close()
 
     def sdk_tools(self, can_write=False):
         from agents import function_tool

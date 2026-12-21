@@ -1,0 +1,11 @@
+{
+  // Example only. Assign a unique worker name and numeric, unused rate-limit namespace.
+  "name": "replace-with-your-unique-studio-bridge-name",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2025-09-01",
+  "vars": { "ALLOWED_ORIGIN": "https://premsinghsodha7.github.io" },
+  "observability": { "enabled": false },
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "REPLACE_WITH_UNUSED_NUMERIC_ID", "simple": { "limit": 10, "period": 60 } }
+  ]
+}

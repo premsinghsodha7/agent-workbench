@@ -8,7 +8,7 @@
 
 Turn an outcome into a coordinated workflow with reusable roles, skills, and an optional multi-agent runtime.
 
-[Get started](docs/GETTING-STARTED.md) · [How it works](#how-it-works) · [Build a team](#build-your-team) · [Full guide](docs/STUDIO-GUIDE.md) · [Contribute](CONTRIBUTING.md)
+[Get started](docs/GETTING-STARTED.md) · [How it works](#from-an-idea-to-a-team) · [Build a team](#build-your-team) · [Full guide](docs/STUDIO-GUIDE.md) · [Contribute](CONTRIBUTING.md)
 
 [![CI](https://github.com/premsinghsodha7/agent-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/premsinghsodha7/agent-workbench/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/first--party-MIT-49b5a4)](LICENSE)
 

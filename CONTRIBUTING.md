@@ -47,7 +47,7 @@ For your own changes, work from a fork or a branch you can push. The commands ab
 4. Review `git diff` for unintended changes, sensitive content, and accurate documentation. Report tests that failed or could not run; a dry run does not exercise a live model.
 5. Open a pull request against `main` and use the template to describe the problem, change, verification, and remaining risks.
 
-CI runs offline checks on Linux and macOS. The required **Verifier** summarizes the validation matrix. A pull request needs the required checks and code-owner review under the repository's branch protection; administrators can bypass those requirements. GitHub does not let authors approve their own pull requests. Reviewers should inspect the actual diff and evidence, not treat CI alone as proof of safety.
+CI runs offline checks on Linux and macOS for pull requests, pushes to `main`, and manual runs. Feature-branch pushes do not trigger a second copy of the pull-request matrix. The required **Verifier** summarizes the validation matrix. A pull request needs the required checks and code-owner review under the repository's branch protection; administrators can bypass those requirements. GitHub does not let authors approve their own pull requests. Reviewers should inspect the actual diff and evidence, not treat CI alone as proof of safety.
 
 ## Contributing skills and external material
 

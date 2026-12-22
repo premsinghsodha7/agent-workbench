@@ -38,3 +38,10 @@ Example prompts request work within the host's existing permissions. Inspect cha
 - “Use [localization-delivery](../skills/localization-delivery/SKILL.md) and [compatibility-assessment](../skills/compatibility-assessment/SKILL.md) to assess the existing checkout flow across supported locales and devices.”
 - “Use [supply-chain-review](../skills/supply-chain-review/SKILL.md) and [feature-flag-lifecycle](../skills/feature-flag-lifecycle/SKILL.md) to review this rollout without enabling it.”
 - “Use [capacity-planning](../skills/capacity-planning/SKILL.md) and [disaster-recovery-planning](../skills/disaster-recovery-planning/SKILL.md) to prepare a testable operations plan using our actual traffic data.”
+
+## Change and operations examples
+
+- “Use [change-impact-analysis](../skills/change-impact-analysis/SKILL.md) and [api-documentation](../skills/api-documentation/SKILL.md) to assess the proposed API change and update its examples.”
+- “Use [flaky-test-diagnosis](../skills/flaky-test-diagnosis/SKILL.md) to investigate the intermittent CI failure with bounded repetitions.”
+- “Use [cloud-cost-analysis](../skills/cloud-cost-analysis/SKILL.md) and [software-retirement](../skills/software-retirement/SKILL.md) to prepare a reviewable migration and retirement proposal.”
+- “Use [release-communications](../skills/release-communications/SKILL.md) to draft release notes from the merged changes; do not publish them.”

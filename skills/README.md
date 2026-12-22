@@ -98,3 +98,12 @@ See [skill examples](../docs/skill-examples.md) for practical prompts and combin
 - [disaster-recovery-planning](disaster-recovery-planning/SKILL.md): Prepare and verify a recovery plan for a service or data store after a major failure.
 - [requirements-traceability](requirements-traceability/SKILL.md): Connect requirements to implementation and verification evidence for a scoped change.
 - [customer-feedback-synthesis](customer-feedback-synthesis/SKILL.md): Synthesize supplied user feedback into evidence-backed product themes and decisions.
+
+## Change and operations workflows
+
+- [flaky-test-diagnosis](flaky-test-diagnosis/SKILL.md): Investigate and reduce a nondeterministic test failure using reproducible evidence.
+- [change-impact-analysis](change-impact-analysis/SKILL.md): Assess the likely impact of a proposed change on consumers, operations, and delivery.
+- [software-retirement](software-retirement/SKILL.md): Plan the safe deprecation and retirement of a service, feature, or dependency.
+- [cloud-cost-analysis](cloud-cost-analysis/SKILL.md): Analyze cloud resource costs and prepare evidence-backed optimization options.
+- [api-documentation](api-documentation/SKILL.md): Write or update API documentation using the actual contract and behavior as evidence.
+- [release-communications](release-communications/SKILL.md): Draft accurate release notes and internal rollout communications from verified changes.

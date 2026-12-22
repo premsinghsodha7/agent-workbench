@@ -52,3 +52,10 @@ Example prompts request work within the host's existing permissions. Inspect cha
 - “Use [database-query-tuning](../skills/database-query-tuning/SKILL.md) to investigate the slow query in a safe test environment and verify equivalent results.”
 - “Use [accessibility-testing](../skills/accessibility-testing/SKILL.md) and [ux-usability-evaluation](../skills/ux-usability-evaluation/SKILL.md) to assess the checkout journey and report what was actually tested.”
 - “Use [incident-postmortem](../skills/incident-postmortem/SKILL.md) to draft a timeline and follow-ups from these supplied incident notes.”
+
+## Delivery and operations details
+
+- “Use [vertical-slice-planning](../skills/vertical-slice-planning/SKILL.md) to break the requested search feature into end-to-end slices with checks for each.”
+- “Use [test-data-design](../skills/test-data-design/SKILL.md) to create synthetic boundary cases for the import pipeline and explain each expected result.”
+- “Use [cache-design](../skills/cache-design/SKILL.md) to review freshness, tenant isolation, and failure handling for our existing cache.”
+- “Use [operational-runbook](../skills/operational-runbook/SKILL.md) to draft recovery steps for the supplied alert, marking untested commands.”

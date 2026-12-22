@@ -107,3 +107,11 @@ See [skill examples](../docs/skill-examples.md) for practical prompts and combin
 - [cloud-cost-analysis](cloud-cost-analysis/SKILL.md): Analyze cloud resource costs and prepare evidence-backed optimization options.
 - [api-documentation](api-documentation/SKILL.md): Write or update API documentation using the actual contract and behavior as evidence.
 - [release-communications](release-communications/SKILL.md): Draft accurate release notes and internal rollout communications from verified changes.
+
+## Validation and reliability
+
+- [consumer-contract-testing](consumer-contract-testing/SKILL.md): Design and run consumer-provider contract checks for a service integration.
+- [database-query-tuning](database-query-tuning/SKILL.md): Investigate a slow database query while preserving results and operational safety.
+- [incident-postmortem](incident-postmortem/SKILL.md): Prepare a blameless incident postmortem from available operational evidence.
+- [accessibility-testing](accessibility-testing/SKILL.md): Test a specific user journey for accessibility using available manual and automated tools.
+- [ux-usability-evaluation](ux-usability-evaluation/SKILL.md): Evaluate a product journey with observable usability evidence and actionable findings.

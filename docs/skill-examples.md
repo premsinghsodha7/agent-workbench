@@ -45,3 +45,10 @@ Example prompts request work within the host's existing permissions. Inspect cha
 - “Use [flaky-test-diagnosis](../skills/flaky-test-diagnosis/SKILL.md) to investigate the intermittent CI failure with bounded repetitions.”
 - “Use [cloud-cost-analysis](../skills/cloud-cost-analysis/SKILL.md) and [software-retirement](../skills/software-retirement/SKILL.md) to prepare a reviewable migration and retirement proposal.”
 - “Use [release-communications](../skills/release-communications/SKILL.md) to draft release notes from the merged changes; do not publish them.”
+
+## Validation and reliability examples
+
+- “Use [consumer-contract-testing](../skills/consumer-contract-testing/SKILL.md) to test the changed endpoint against representative client expectations.”
+- “Use [database-query-tuning](../skills/database-query-tuning/SKILL.md) to investigate the slow query in a safe test environment and verify equivalent results.”
+- “Use [accessibility-testing](../skills/accessibility-testing/SKILL.md) and [ux-usability-evaluation](../skills/ux-usability-evaluation/SKILL.md) to assess the checkout journey and report what was actually tested.”
+- “Use [incident-postmortem](../skills/incident-postmortem/SKILL.md) to draft a timeline and follow-ups from these supplied incident notes.”

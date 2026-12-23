@@ -115,3 +115,10 @@ See [skill examples](../docs/skill-examples.md) for practical prompts and combin
 - [incident-postmortem](incident-postmortem/SKILL.md): Prepare a blameless incident postmortem from available operational evidence.
 - [accessibility-testing](accessibility-testing/SKILL.md): Test a specific user journey for accessibility using available manual and automated tools.
 - [ux-usability-evaluation](ux-usability-evaluation/SKILL.md): Evaluate a product journey with observable usability evidence and actionable findings.
+
+## Delivery and operations detail
+
+- [test-data-design](test-data-design/SKILL.md): Design safe, representative test data for a software behavior or data workflow.
+- [cache-design](cache-design/SKILL.md): Design or review a cache for a specific workload and consistency requirement.
+- [operational-runbook](operational-runbook/SKILL.md): Create or improve a service runbook for an actionable operational scenario.
+- [vertical-slice-planning](vertical-slice-planning/SKILL.md): Break a software outcome into independently verifiable delivery slices.

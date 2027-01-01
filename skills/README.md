@@ -122,3 +122,10 @@ See [skill examples](../docs/skill-examples.md) for practical prompts and combin
 - [cache-design](cache-design/SKILL.md): Design or review a cache for a specific workload and consistency requirement.
 - [operational-runbook](operational-runbook/SKILL.md): Create or improve a service runbook for an actionable operational scenario.
 - [vertical-slice-planning](vertical-slice-planning/SKILL.md): Break a software outcome into independently verifiable delivery slices.
+
+## State, configuration, and upgrades
+
+- [configuration-review](configuration-review/SKILL.md): Review application configuration and secret handling across supported environments.
+- [ui-state-transitions](ui-state-transitions/SKILL.md): Design or verify a user interface with explicit states and transitions.
+- [data-lineage-review](data-lineage-review/SKILL.md): Trace a data field or metric from its source to its consumers and identify transformation risks.
+- [upgrade-path-verification](upgrade-path-verification/SKILL.md): Verify a software upgrade path from an existing installation, including persisted state.

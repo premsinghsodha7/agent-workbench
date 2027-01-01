@@ -59,3 +59,10 @@ Example prompts request work within the host's existing permissions. Inspect cha
 - “Use [test-data-design](../skills/test-data-design/SKILL.md) to create synthetic boundary cases for the import pipeline and explain each expected result.”
 - “Use [cache-design](../skills/cache-design/SKILL.md) to review freshness, tenant isolation, and failure handling for our existing cache.”
 - “Use [operational-runbook](../skills/operational-runbook/SKILL.md) to draft recovery steps for the supplied alert, marking untested commands.”
+
+## State and upgrade examples
+
+- “Use [configuration-review](../skills/configuration-review/SKILL.md) to check the service's configuration precedence and missing-secret behavior with synthetic values.”
+- “Use [ui-state-transitions](../skills/ui-state-transitions/SKILL.md) to implement and test loading, retry, and cancellation for this screen.”
+- “Use [data-lineage-review](../skills/data-lineage-review/SKILL.md) to trace the reported metric from source records to the dashboard.”
+- “Use [upgrade-path-verification](../skills/upgrade-path-verification/SKILL.md) to test an existing installation's migration using isolated representative data.”

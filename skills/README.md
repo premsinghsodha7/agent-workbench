@@ -87,3 +87,62 @@ See [skill examples](../docs/skill-examples.md) for practical prompts and combin
 - [event-driven-delivery](event-driven-delivery/SKILL.md): Design or implement an event-driven workflow with clear delivery and recovery semantics.
 - [privacy-impact-review](privacy-impact-review/SKILL.md): Assess privacy impact of a proposed data flow and suggest practical safeguards.
 - [developer-experience](developer-experience/SKILL.md): Improve a contributor setup or development workflow using reproducible evidence.
+
+## Product quality and operations
+
+- [localization-delivery](localization-delivery/SKILL.md): Prepare or verify a product change for translation, locale formatting, and international users.
+- [compatibility-assessment](compatibility-assessment/SKILL.md): Assess whether a software change remains compatible with supported clients, platforms, and stored data.
+- [supply-chain-review](supply-chain-review/SKILL.md): Review software dependencies and build inputs for provenance, licensing, and defensive supply-chain risks.
+- [feature-flag-lifecycle](feature-flag-lifecycle/SKILL.md): Design or review a feature flag from introduction through safe removal.
+- [capacity-planning](capacity-planning/SKILL.md): Estimate and validate service capacity against an explicit workload and resource budget.
+- [disaster-recovery-planning](disaster-recovery-planning/SKILL.md): Prepare and verify a recovery plan for a service or data store after a major failure.
+- [requirements-traceability](requirements-traceability/SKILL.md): Connect requirements to implementation and verification evidence for a scoped change.
+- [customer-feedback-synthesis](customer-feedback-synthesis/SKILL.md): Synthesize supplied user feedback into evidence-backed product themes and decisions.
+
+## Change and operations workflows
+
+- [flaky-test-diagnosis](flaky-test-diagnosis/SKILL.md): Investigate and reduce a nondeterministic test failure using reproducible evidence.
+- [change-impact-analysis](change-impact-analysis/SKILL.md): Assess the likely impact of a proposed change on consumers, operations, and delivery.
+- [software-retirement](software-retirement/SKILL.md): Plan the safe deprecation and retirement of a service, feature, or dependency.
+- [cloud-cost-analysis](cloud-cost-analysis/SKILL.md): Analyze cloud resource costs and prepare evidence-backed optimization options.
+- [api-documentation](api-documentation/SKILL.md): Write or update API documentation using the actual contract and behavior as evidence.
+- [release-communications](release-communications/SKILL.md): Draft accurate release notes and internal rollout communications from verified changes.
+
+## Validation and reliability
+
+- [consumer-contract-testing](consumer-contract-testing/SKILL.md): Design and run consumer-provider contract checks for a service integration.
+- [database-query-tuning](database-query-tuning/SKILL.md): Investigate a slow database query while preserving results and operational safety.
+- [incident-postmortem](incident-postmortem/SKILL.md): Prepare a blameless incident postmortem from available operational evidence.
+- [accessibility-testing](accessibility-testing/SKILL.md): Test a specific user journey for accessibility using available manual and automated tools.
+- [ux-usability-evaluation](ux-usability-evaluation/SKILL.md): Evaluate a product journey with observable usability evidence and actionable findings.
+
+## Delivery and operations detail
+
+- [test-data-design](test-data-design/SKILL.md): Design safe, representative test data for a software behavior or data workflow.
+- [cache-design](cache-design/SKILL.md): Design or review a cache for a specific workload and consistency requirement.
+- [operational-runbook](operational-runbook/SKILL.md): Create or improve a service runbook for an actionable operational scenario.
+- [vertical-slice-planning](vertical-slice-planning/SKILL.md): Break a software outcome into independently verifiable delivery slices.
+
+## State, configuration, and upgrades
+
+- [configuration-review](configuration-review/SKILL.md): Review application configuration and secret handling across supported environments.
+- [ui-state-transitions](ui-state-transitions/SKILL.md): Design or verify a user interface with explicit states and transitions.
+- [data-lineage-review](data-lineage-review/SKILL.md): Trace a data field or metric from its source to its consumers and identify transformation risks.
+- [upgrade-path-verification](upgrade-path-verification/SKILL.md): Verify a software upgrade path from an existing installation, including persisted state.
+
+## Additional verification workflows
+
+- [concurrency-review](concurrency-review/SKILL.md): Review concurrent operations for race conditions and data consistency.
+- [browser-journey-testing](browser-journey-testing/SKILL.md): Test a specified web journey in a browser and report observed behavior.
+- [alert-quality-review](alert-quality-review/SKILL.md): Review an operational alert for actionable signals and useful response context.
+
+## Service implementation workflows
+
+- [error-handling-design](error-handling-design/SKILL.md): Design or review error handling for a specific software workflow.
+- [audit-event-design](audit-event-design/SKILL.md): Design or review audit events for an application action.
+- [schema-evolution](schema-evolution/SKILL.md): Plan and validate a compatible evolution of a serialized data schema.
+
+## Data and test reliability
+
+- [data-reconciliation](data-reconciliation/SKILL.md): Compare related datasets and investigate discrepancies using reproducible checks.
+- [test-isolation](test-isolation/SKILL.md): Improve test isolation when shared state causes unreliable or order-dependent results.

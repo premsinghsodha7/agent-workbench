@@ -78,3 +78,8 @@ Example prompts request work within the host's existing permissions. Inspect cha
 - “Use [error-handling-design](../skills/error-handling-design/SKILL.md) to review retry and user-facing error behavior.”
 - “Use [audit-event-design](../skills/audit-event-design/SKILL.md) to plan auditable account changes with synthetic test data.”
 - “Use [schema-evolution](../skills/schema-evolution/SKILL.md) to assess compatibility of this event payload change.”
+
+## Data and test reliability examples
+
+- “Use [data-reconciliation](../skills/data-reconciliation/SKILL.md) to compare these synthetic source and target records.”
+- “Use [test-isolation](../skills/test-isolation/SKILL.md) to investigate this order-dependent test failure.”

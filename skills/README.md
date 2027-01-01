@@ -141,3 +141,8 @@ See [skill examples](../docs/skill-examples.md) for practical prompts and combin
 - [error-handling-design](error-handling-design/SKILL.md): Design or review error handling for a specific software workflow.
 - [audit-event-design](audit-event-design/SKILL.md): Design or review audit events for an application action.
 - [schema-evolution](schema-evolution/SKILL.md): Plan and validate a compatible evolution of a serialized data schema.
+
+## Data and test reliability
+
+- [data-reconciliation](data-reconciliation/SKILL.md): Compare related datasets and investigate discrepancies using reproducible checks.
+- [test-isolation](test-isolation/SKILL.md): Improve test isolation when shared state causes unreliable or order-dependent results.

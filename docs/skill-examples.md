@@ -66,3 +66,9 @@ Example prompts request work within the host's existing permissions. Inspect cha
 - “Use [ui-state-transitions](../skills/ui-state-transitions/SKILL.md) to implement and test loading, retry, and cancellation for this screen.”
 - “Use [data-lineage-review](../skills/data-lineage-review/SKILL.md) to trace the reported metric from source records to the dashboard.”
 - “Use [upgrade-path-verification](../skills/upgrade-path-verification/SKILL.md) to test an existing installation's migration using isolated representative data.”
+
+## Verification examples
+
+- “Use [concurrency-review](../skills/concurrency-review/SKILL.md) to inspect duplicate requests and write a deterministic regression test.”
+- “Use [browser-journey-testing](../skills/browser-journey-testing/SKILL.md) to exercise checkout in a safe test environment.”
+- “Use [alert-quality-review](../skills/alert-quality-review/SKILL.md) to assess this alert and its runbook without changing production.”

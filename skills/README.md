@@ -129,3 +129,9 @@ See [skill examples](../docs/skill-examples.md) for practical prompts and combin
 - [ui-state-transitions](ui-state-transitions/SKILL.md): Design or verify a user interface with explicit states and transitions.
 - [data-lineage-review](data-lineage-review/SKILL.md): Trace a data field or metric from its source to its consumers and identify transformation risks.
 - [upgrade-path-verification](upgrade-path-verification/SKILL.md): Verify a software upgrade path from an existing installation, including persisted state.
+
+## Additional verification workflows
+
+- [concurrency-review](concurrency-review/SKILL.md): Review concurrent operations for race conditions and data consistency.
+- [browser-journey-testing](browser-journey-testing/SKILL.md): Test a specified web journey in a browser and report observed behavior.
+- [alert-quality-review](alert-quality-review/SKILL.md): Review an operational alert for actionable signals and useful response context.

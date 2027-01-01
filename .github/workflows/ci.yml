@@ -38,18 +38,36 @@ jobs:
       - name: Exercise the offline CLI
         run: python studio.py --dry-run --team software "Plan an offline notes search"
 
+  hosted-checks:
+    name: Hosted bridge offline tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check session-only frontend and mocked bridge
+        run: |
+          node --check hosted-studio/web/app.mjs
+          node --test hosted-studio/tests/*.test.mjs
+
   verifier:
     name: Verifier
     if: always()
-    needs: offline-checks
+    needs: [offline-checks, hosted-checks]
     runs-on: ubuntu-latest
     steps:
       - name: Require all validation jobs to pass
         env:
           VALIDATION_RESULT: ${{ needs.offline-checks.result }}
+          HOSTED_RESULT: ${{ needs.hosted-checks.result }}
         run: |
           if [ "$VALIDATION_RESULT" != "success" ]; then
             echo "Validation did not pass: $VALIDATION_RESULT"
+            exit 1
+          fi
+          if [ "$HOSTED_RESULT" != "success" ]; then
+            echo "Hosted validation did not pass: $HOSTED_RESULT"
             exit 1
           fi
           echo "All validation jobs passed."

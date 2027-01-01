@@ -19,6 +19,15 @@ Roles are reusable instruction profiles, not running agents. Select the smallest
 | [operations-specialist](operations-specialist.md) | Design practical repeatable operational processes. |
 | [learning-coach](learning-coach.md) | Create learning paths and exercises matched to the learner. |
 
+## Additional specialist roles
+
+- [Requirements analyst](requirements-analyst.md): Make an outcome and acceptance criteria explicit.
+- [Risk analyst](risk-analyst.md): Assess evidence, uncertainty, and mitigations.
+- [Evaluation engineer](evaluation-engineer.md): Design reproducible agent and model evaluations.
+- [Observability engineer](observability-engineer.md): Plan operational signals and privacy boundaries.
+- [Stakeholder analyst](stakeholder-analyst.md): Map decision makers and communication needs.
+- [Knowledge steward](knowledge-steward.md): Capture decisions with provenance and ownership.
+
 ## Assurance and planning
 
 - [Task splitter](task-splitter.md): Break work into scoped, checkable tasks.

@@ -146,3 +146,8 @@ See [skill examples](../docs/skill-examples.md) for practical prompts and combin
 
 - [data-reconciliation](data-reconciliation/SKILL.md): Compare related datasets and investigate discrepancies using reproducible checks.
 - [test-isolation](test-isolation/SKILL.md): Improve test isolation when shared state causes unreliable or order-dependent results.
+
+## Failure and release verification
+
+- [failure-mode-analysis](failure-mode-analysis/SKILL.md): Analyze plausible failure modes for a scoped system or change.
+- [release-artifact-verification](release-artifact-verification/SKILL.md): Verify that a release artifact corresponds to its intended source and build.

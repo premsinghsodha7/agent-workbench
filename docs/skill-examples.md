@@ -83,3 +83,8 @@ Example prompts request work within the host's existing permissions. Inspect cha
 
 - “Use [data-reconciliation](../skills/data-reconciliation/SKILL.md) to compare these synthetic source and target records.”
 - “Use [test-isolation](../skills/test-isolation/SKILL.md) to investigate this order-dependent test failure.”
+
+## Failure and release examples
+
+- “Use [failure-mode-analysis](../skills/failure-mode-analysis/SKILL.md) to assess this service change using the available evidence.”
+- “Use [release-artifact-verification](../skills/release-artifact-verification/SKILL.md) to compare this artifact with the intended build without publishing it.”

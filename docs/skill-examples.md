@@ -72,3 +72,9 @@ Example prompts request work within the host's existing permissions. Inspect cha
 - “Use [concurrency-review](../skills/concurrency-review/SKILL.md) to inspect duplicate requests and write a deterministic regression test.”
 - “Use [browser-journey-testing](../skills/browser-journey-testing/SKILL.md) to exercise checkout in a safe test environment.”
 - “Use [alert-quality-review](../skills/alert-quality-review/SKILL.md) to assess this alert and its runbook without changing production.”
+
+## Service implementation examples
+
+- “Use [error-handling-design](../skills/error-handling-design/SKILL.md) to review retry and user-facing error behavior.”
+- “Use [audit-event-design](../skills/audit-event-design/SKILL.md) to plan auditable account changes with synthetic test data.”
+- “Use [schema-evolution](../skills/schema-evolution/SKILL.md) to assess compatibility of this event payload change.”

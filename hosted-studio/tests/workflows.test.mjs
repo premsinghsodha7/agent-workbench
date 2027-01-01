@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {planWorkflow, transitionRun, createsDependencyCycle} from '../src/workflows.mjs';
+import {planWorkflow, transitionRun, createsDependencyCycle, agentSetupIssues} from '../src/workflows.mjs';
 const connection = (id, models = ['m']) => ({id, enabled:true, allowedModels:models});
 const node = (id, connectionId, dependsOn = [], model = 'm') => ({id, agentId:`agent-${id}`, connectionId, model, dependsOn});
 test('plans a cross-provider branching workflow in dependency order', () => {
@@ -29,4 +29,11 @@ test('prevents circular handoffs without blocking valid branches', () => {
   assert.equal(createsDependencyCycle(roles, 'c', 'a'), false);
   assert.equal(createsDependencyCycle(roles, 'c', 'd'), false);
   assert.throws(() => createsDependencyCycle(roles, 'c', 'missing'), /Unknown role/);
+});
+
+test('checks editable agent fields without claiming automatic model access', () => {
+  const a={name:'',instructions:'Do work',skills:'',mode:'manual',connectionId:'missing',model:'m'};
+  assert.deepEqual(agentSetupIssues(a,[]),['name','skills','provider and model']);
+  assert.deepEqual(agentSetupIssues({...a,name:'Writer',skills:'Review',mode:'auto'},[]),[]);
+  assert.deepEqual(agentSetupIssues({...a,name:'Writer',skills:'Review',connectionId:'c'},['c']),[]);
 });

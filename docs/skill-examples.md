@@ -88,3 +88,8 @@ Example prompts request work within the host's existing permissions. Inspect cha
 
 - “Use [failure-mode-analysis](../skills/failure-mode-analysis/SKILL.md) to assess this service change using the available evidence.”
 - “Use [release-artifact-verification](../skills/release-artifact-verification/SKILL.md) to compare this artifact with the intended build without publishing it.”
+
+## Operational investigation examples
+
+- “Use [log-investigation](../skills/log-investigation/SKILL.md) to analyze these redacted logs and identify missing evidence.”
+- “Use [dependency-mapping](../skills/dependency-mapping/SKILL.md) to map dependencies of the proposed deployment.”

@@ -151,3 +151,8 @@ See [skill examples](../docs/skill-examples.md) for practical prompts and combin
 
 - [failure-mode-analysis](failure-mode-analysis/SKILL.md): Analyze plausible failure modes for a scoped system or change.
 - [release-artifact-verification](release-artifact-verification/SKILL.md): Verify that a release artifact corresponds to its intended source and build.
+
+## Operational investigation
+
+- [log-investigation](log-investigation/SKILL.md): Investigate a software issue using authorized logs and related evidence.
+- [dependency-mapping](dependency-mapping/SKILL.md): Map software dependencies for a scoped change or operational decision.

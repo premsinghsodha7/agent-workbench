@@ -135,3 +135,9 @@ See [skill examples](../docs/skill-examples.md) for practical prompts and combin
 - [concurrency-review](concurrency-review/SKILL.md): Review concurrent operations for race conditions and data consistency.
 - [browser-journey-testing](browser-journey-testing/SKILL.md): Test a specified web journey in a browser and report observed behavior.
 - [alert-quality-review](alert-quality-review/SKILL.md): Review an operational alert for actionable signals and useful response context.
+
+## Service implementation workflows
+
+- [error-handling-design](error-handling-design/SKILL.md): Design or review error handling for a specific software workflow.
+- [audit-event-design](audit-event-design/SKILL.md): Design or review audit events for an application action.
+- [schema-evolution](schema-evolution/SKILL.md): Plan and validate a compatible evolution of a serialized data schema.
